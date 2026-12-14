@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GEPE — 2027 Year of the Goat</title>
+  <meta name="description" content="GEPE — Feels goat man. 2027 is the Year of the Goat. Scroll through the GEPE world and build your custom GEPE PFP with hats, shades, chains, and horn gear." />
+  <link rel="icon" type="image/png" sizes="64x64" href="./assets/favicon-64x64.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Gochi+Hand&family=Permanent+Marker&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- Hidden SVG filters for raw hand-drawn Paint ink wobble -->
+  <svg class="paint-svg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+    <defs>
+      <filter id="paint-ink-wobble" x="-2%" y="-12%" width="104%" height="128%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.03 0.11" numOctaves="2" seed="17" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.4" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+      <filter id="paint-btn-rough" x="-4%" y="-14%" width="108%" height="132%">
+        <feTurbulence type="fractalNoise" baseFrequency="0.06 0.18" numOctaves="2" seed="5" result="noise" />
+        <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.2" xChannelSelector="R" yChannelSelector="G" />
+      </filter>
+    </defs>
+  </svg>
+
+  <!-- Hand-Drawn Paint-Style Top Navigation -->
+  <header class="site-header" id="site-header">
+    <div class="header-dock">
+      <!-- Hand-drawn wobbly canvas frame + tight top crayon strokes -->
+      <svg class="header-sketch-bg" viewBox="0 0 1200 84" preserveAspectRatio="none" aria-hidden="true">
+        <!-- Chunky offset ink shadow -->
+        <path d="M12 7 L 190 5 L 430 8 L 690 5 L 960 7 L 1188 6 L 1192 26 L 1189 56 L 1191 75 L 940 77 L 640 74 L 320 77 L 14 74 L 9 48 L 11 22 Z"
+              fill="#121712" transform="translate(4 5)" />
+        <!-- Hand-drawn paper/paint fill + jagged wobbly ink outline -->
+        <path d="M12 6 L 190 4 L 430 7 L 690 4 L 960 6 L 1188 5 L 1192 25 L 1189 55 L 1191 74 L 940 76 L 640 73 L 320 76 L 14 73 L 9 47 L 11 21 Z"
+              fill="#FFFDF6" stroke="#121712" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" />
+        <!-- Scribbled Paint brush strokes tightly along top edge (green, gold, sky blue) -->
+        <path d="M16 9 L 155 8 L 285 10 L 415 8" fill="none" stroke="#3EB54A" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M408 9 L 555 10 L 695 8 L 805 9" fill="none" stroke="#FFD43B" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M798 9 L 950 8 L 1085 10 L 1184 9" fill="none" stroke="#4AA8FF" stroke-width="5.5" stroke-linecap="round" />
+        <!-- Hand-drawn ink line right under top scribble -->
+        <path d="M13 13 L 260 12 L 540 14 L 860 12 L 1187 13" fill="none" stroke="#121712" stroke-width="2.2" stroke-linecap="round" />
+      </svg>
+
+      <a href="#top" class="brand-mark" aria-label="GEPE Home">
+        <img src="./assets/gepe-header-logo.png" alt="GEPE" class="brand-logo-img" />
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <!-- Hand-drawn jagged Paint box behind nav links -->
+        <svg class="sketch-box-svg" viewBox="0 0 520 44" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M7 5 L 140 3 L 285 6 L 420 4 L 512 6 L 515 22 L 511 38 L 380 40 L 210 38 L 60 40 L 5 37 L 4 20 Z"
+                fill="#121712" transform="translate(3 3)" />
+          <path d="M7 5 L 140 3 L 285 6 L 420 4 L 512 6 L 515 22 L 511 38 L 380 40 L 210 38 L 60 40 L 5 37 L 4 20 Z"
+                fill="#E8F6E0" stroke="#121712" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+        </svg>
+        <a href="#top">
+          <span class="nav-label">Home</span>
+          <svg class="nav-squiggle" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 Q 18 2, 34 8 T 65 6 T 77 8" /></svg>
+        </a>
+        <a href="#pfp-studio">
+          <span class="nav-label">PFP Maker</span>
+          <svg class="nav-squiggle" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 7 Q 20 11, 38 5 T 68 8 T 77 5" /></svg>
+        </a>
+        <a href="#gepe-game">
+          <span class="nav-label">Game</span>
+          <svg class="nav-squiggle" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 Q 16 3, 35 7 T 62 4 T 77 8" /></svg>
+        </a>
+        <a href="#gepe-anatomy">
+          <span class="nav-label">Anatomy</span>
+          <svg class="nav-squiggle" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 6 Q 22 10, 41 6 T 70 9 T 77 5" /></svg>
+        </a>
+        <a href="#ask-gepe">
+          <span class="nav-label">Ask GEPE</span>
+          <svg class="nav-squiggle" viewBox="0 0 80 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8 Q 19 2, 39 7 T 66 5 T 77 8" /></svg>
+        </a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="year-pill">
+          <!-- Hand-drawn jagged Paint sticker outline -->
+          <svg class="sketch-box-svg" viewBox="0 0 240 40" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M6 5 L 75 3 L 165 5 L 233 4 L 236 20 L 232 34 L 150 36 L 65 34 L 5 35 L 3 19 Z"
+                  fill="#121712" transform="translate(3 3)" />
+            <path d="M6 5 L 75 3 L 165 5 L 233 4 L 236 20 L 232 34 L 150 36 L 65 34 L 5 35 L 3 19 Z"
+                  fill="#FFD43B" stroke="#121712" stroke-width="3" stroke-linejoin="round" stroke-linecap="round" />
+          </svg>
+          <svg class="year-star-svg" viewBox="0 0 24 24" width="15" height="15" aria-hidden="true">
+            <path d="M12 2.2 L14.6 8.3 L21.4 8.8 L16.1 13.1 L17.9 19.8 L12 16.2 L6.1 20.1 L7.8 13.3 L2.6 9.1 L9.3 8.4 Z" fill="#E84838" stroke="#121712" stroke-width="2.2" stroke-linejoin="round" />
+          </svg>
+          <span class="year-pill-text">2027 // YEAR OF THE GOAT</span>
+        </div>
+
+        <a
+          href="https://x.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="nav-x-btn"
+          aria-label="Follow GEPE on X"
+          title="GEPE on X"
+        >
+          <svg class="sketch-box-svg" viewBox="0 0 44 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 5 L 23 3 L 39 5 L 41 21 L 38 36 L 20 38 L 5 36 L 3 20 Z" fill="#121712" transform="translate(3 3)" />
+            <path class="nav-x-fill" d="M5 5 L 23 3 L 39 5 L 41 21 L 38 36 L 20 38 L 5 36 L 3 20 Z" fill="#FFFDF6" stroke="#121712" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+          <svg class="nav-x-glyph" viewBox="0 0 24 24" width="17" height="17" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor" />
+          </svg>
+        </a>
+
+        <a href="#pfp-studio" class="nav-cta">
+          <!-- Hand-drawn jagged MS-Paint green button outline -->
+          <svg class="sketch-box-svg nav-cta-bg" viewBox="0 0 190 44" preserveAspectRatio="none" aria-hidden="true">
+            <path class="cta-shadow-path" d="M8 6 L 65 4 L 130 6 L 181 5 L 185 21 L 182 37 L 120 39 L 55 37 L 7 38 L 4 22 Z"
+                  fill="#121712" transform="translate(3.5 3.5)" />
+            <path class="cta-fill-path" d="M8 6 L 65 4 L 130 6 L 181 5 L 185 21 L 182 37 L 120 39 L 55 37 L 7 38 L 4 22 Z"
+                  fill="#3EB54A" stroke="#121712" stroke-width="3.2" stroke-linejoin="round" stroke-linecap="round" />
+            <!-- Rough mouse-drawn lime highlight stroke inside button -->
+            <path d="M14 11 L 42 10 L 66 11" fill="none" stroke="#8CF08F" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+          </svg>
+          <span class="nav-cta-label">Make Your PFP</span>
+          <svg class="nav-cta-arrow" viewBox="0 0 18 18" width="15" height="15" aria-hidden="true">
+            <path d="M9 2 L 8.5 8 L 9.5 14.5 M4 10.5 L 9.2 15.2 L 14.2 10.2" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <button
+          type="button"
+          class="nav-menu-toggle"
+          id="nav-menu-toggle"
+          aria-expanded="false"
+          aria-controls="mobile-nav-drawer"
+          aria-label="Toggle navigation menu"
+        >
+          <svg class="sketch-box-svg" viewBox="0 0 46 42" preserveAspectRatio="none" aria-hidden="true">
+            <path d="M5 5 L 24 3 L 41 5 L 43 21 L 40 36 L 21 38 L 5 36 L 3 20 Z" fill="#121712" transform="translate(3 3)" />
+            <path d="M5 5 L 24 3 L 41 5 L 43 21 L 40 36 L 21 38 L 5 36 L 3 20 Z" fill="#FFD43B" stroke="#121712" stroke-width="3" stroke-linejoin="round" />
+          </svg>
+          <svg class="nav-menu-icon" viewBox="0 0 24 20" width="20" height="18" aria-hidden="true">
+            <path d="M2 4 L 12 3.2 L 22 4.2 M2.5 10 L 13 10.8 L 21.5 9.8 M2 16.2 L 11.5 15.5 L 22 16.4" fill="none" stroke="#121712" stroke-width="3" stroke-linecap="round" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="scroll-progress-bar" id="scroll-progress-bar" aria-hidden="true"></div>
+    </div>
+
+    <!-- Hand-drawn mobile dropdown menu (visible <= 760px when toggled) -->
+    <nav class="mobile-nav-drawer" id="mobile-nav-drawer" aria-label="Mobile Navigation" hidden>
+      <a href="#top">Home</a>
+      <a href="#pfp-studio">PFP Maker</a>
+      <a href="#gepe-game">Game</a>
+      <a href="#gepe-anatomy">Anatomy</a>
+      <a href="#ask-gepe">Ask GEPE</a>
+    </nav>
+  </header>
+
+  <main id="top">
+    <!-- ===================================================================
+         3-ACT SCROLL-DRIVEN HERO — 2027: YEAR OF THE GOAT (340vh)
+         =================================================================== -->
+    <section class="hero-scroll-track" id="hero-track" aria-label="GEPE 2027 Year of the Goat Hero">
+      <div class="hero-sticky-stage" id="hero-stage">
+        <!-- Golden Sunset Sky Wash for Act II -->
+        <div class="hero-sunset-wash" data-layer="sunset-wash" aria-hidden="true"></div>
+
+        <!-- Layer 1: Big Comic Sun -->
+        <div class="layer-sun" data-layer="sun" aria-hidden="true">
+          <div class="pepe-sun"></div>
+        </div>
+
+        <!-- Layer 2: Drifting Comic Clouds -->
+        <div class="layer-clouds" aria-hidden="true">
+          <svg class="cloud-svg cloud-a" data-layer="cloud-a" viewBox="0 0 200 96" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M24 78C12 78 6 70 6 58C6 47 15 39 26 39C30 20 47 8 67 8C87 8 103 20 108 38C113 35 119 33 126 33C144 33 158 46 160 62C170 64 176 70 176 78H24Z" fill="#FFFFFF" stroke="#121712" stroke-width="4.5" stroke-linejoin="round" />
+          </svg>
+          <svg class="cloud-svg cloud-b" data-layer="cloud-b" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 70C10 70 5 63 5 53C5 44 13 37 22 37C26 21 40 10 58 10C75 10 89 20 93 36C98 33 103 31 110 31C126 31 138 42 140 56C149 58 154 63 154 70H20Z" fill="#FFFFFF" stroke="#121712" stroke-width="4.5" stroke-linejoin="round" />
+          </svg>
+          <svg class="cloud-svg cloud-c" data-layer="cloud-c" viewBox="0 0 190 90" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M22 74C12 74 6 66 6 56C6 46 14 38 25 38C29 21 44 10 63 10C82 10 97 21 102 38C107 35 113 33 120 33C137 33 150 45 152 60C162 62 168 67 168 74H22Z" fill="#FFFFFF" stroke="#121712" stroke-width="4.5" stroke-linejoin="round" />
+          </svg>
+        </div>
+
+        <!-- Layer 3: Colossal "2027" Monument Rising Behind Hills -->
+        <div class="layer-year-monument" data-layer="year-monument" aria-hidden="true">
+          <div class="year-monument-text">2027</div>
+        </div>
+
+        <!-- Layer 4: Back Rolling Pepe Meadow Hills + 2027 Signpost -->
+        <div class="layer-hills-back" data-layer="hills-back" aria-hidden="true">
+          <svg viewBox="0 0 1440 280" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 280V165C220 75 460 85 710 155C960 225 1210 90 1440 135V280H0Z" fill="#5ED168" stroke="#121712" stroke-width="5" />
+            <!-- Grass tufts on back hill -->
+            <path d="M320 112L314 96M320 112L322 93M320 112L330 98" stroke="#121712" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M1230 124L1224 108M1230 124L1232 105M1230 124L1240 110" stroke="#121712" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Crooked hand-drawn wooden trail sign on right hill -->
+            <g class="hero-2027-sign" transform="translate(-8, 2)">
+              <!-- Leaning wonky wooden post -->
+              <path d="M1312 94 L1322 92 L1317 152 L1306 151 Z" fill="#B57B42" stroke="#121712" stroke-width="3.5" stroke-linejoin="round" />
+              <path d="M1314 114 L1313 136" stroke="#121712" stroke-width="1.6" stroke-linecap="round" opacity="0.45" />
+              <!-- Crooked lopsided yellow arrow board -->
+              <g transform="rotate(-7.5 1314 96)">
+                <path d="M1269 81 L1305 79 L1347 82 L1362 95 L1346 111 L1308 109 L1271 112 L1268 96 Z" fill="#FFD43B" stroke="#121712" stroke-width="3.6" stroke-linejoin="round" />
+                <!-- Little nail dot -->
+                <circle cx="1278" cy="96" r="2.2" fill="#121712" />
+                <!-- Messy hand-scrawled "2027" mouse-drawn digits -->
+                <path d="M1287 91 C1289 86, 1296 86, 1297 90 C1298 95, 1288 99, 1286 104 L1298 103" fill="none" stroke="#121712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1308 88 C1303 89, 1302 99, 1307 103 C1313 105, 1316 97, 1314 91 C1313 88, 1310 87, 1308 88 Z" fill="none" stroke="#121712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1320 90 C1323 85, 1329 86, 1330 91 C1330 95, 1321 98, 1319 104 L1331 102" fill="none" stroke="#121712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M1336 88 L1348 87 L1340 105" fill="none" stroke="#121712" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+              </g>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 5: HERO GEPE + Dynamic Comic Speech Bubble -->
+        <div class="layer-gepe">
+          <div class="gepe-hero-wrap" id="gepe-hero-wrap" role="button" tabindex="0" aria-label="Boop GEPE" title="Click to boop GEPE">
+            <div class="comic-bubble" id="gepe-speech-bubble">feels goat man.</div>
+            <div class="hero-gepe-sprite">
+              <img
+                src="./assets/gepe-cutout.png"
+                alt="GEPE — green goat Pepe character"
+                class="gepe-hero-img"
+                id="gepe-hero-img"
+              />
+              <span class="hero-gepe-eyelid" aria-hidden="true"></span>
+            </div>
+            <span class="boop-hint" id="boop-hint" aria-hidden="true">boop me &#9757;</span>
+          </div>
+        </div>
+
+        <!-- Layer 6: Foreground Rolling Meadow Hill + Comic Daisies -->
+        <div class="layer-hills-front" data-layer="hills-front" aria-hidden="true">
+          <svg viewBox="0 0 1440 190" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 190V110C300 45 580 145 920 95C1160 60 1330 95 1440 78V190H0Z" fill="#3EB54A" stroke="#121712" stroke-width="5" />
+            <!-- Meadow grass tufts -->
+            <path d="M210 118L204 102M210 118L212 99M210 118L220 104" stroke="#121712" stroke-width="3.5" stroke-linecap="round" />
+            <path d="M1110 112L1104 96M1110 112L1112 93M1110 112L1120 98" stroke="#121712" stroke-width="3.5" stroke-linecap="round" />
+            <!-- Comic meadow daisies (positioned away from center scroll cue) -->
+            <g transform="translate(340, 128)">
+              <circle cx="-7" cy="0" r="5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="7" cy="0" r="5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="-7" r="5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="7" r="5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="5" fill="#FFD43B" stroke="#121712" stroke-width="2.5" />
+            </g>
+            <g transform="translate(1040, 122)">
+              <circle cx="-6" cy="0" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="6" cy="0" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="-6" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="6" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="4.5" fill="#FFD43B" stroke="#121712" stroke-width="2.5" />
+            </g>
+            <g transform="translate(1285, 134)">
+              <circle cx="-6" cy="0" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="6" cy="0" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="-6" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="6" r="4.5" fill="#FFFFFF" stroke="#121712" stroke-width="2.5" />
+              <circle cx="0" cy="0" r="4.5" fill="#FFD43B" stroke="#121712" stroke-width="2.5" />
+            </g>
+          </svg>
+        </div>
+
+        <!-- Layer 7: Scroll-Triggered Comic Stamps -->
+        <div class="layer-stamps" aria-hidden="true">
+          <div class="comic-stamp stamp-1" data-layer="stamp-1">FEELS GOAT MAN</div>
+          <div class="comic-stamp stamp-2" data-layer="stamp-2">2027 IS OURS</div>
+        </div>
+
+        <!-- Layer 8: Editorial Hero Copy Card -->
+        <div class="hero-copy-container">
+          <div class="hero-copy-card" data-layer="copy-card">
+            <div class="hero-act-label hero-enter" id="hero-act-label">ACT 01 // FEELS GOAT MAN</div>
+            <h1 class="hero-title hero-enter hero-enter-2">
+              MEET <span class="hero-title-green hl-swipe hl-swipe--gold">GEPE</span>
+            </h1>
+            <p class="hero-subhead hero-enter hero-enter-2">2027 Is the Year of the Goat.</p>
+
+            <div class="hero-copy-stage hero-enter hero-enter-3" id="hero-copy-stage" data-act="1">
+              <p class="hero-copy-phase phase-1">
+                Every timeline needs a goat, and somehow it ended up being this guy. Unbothered, chewing grass at the top of the hill, zero stress in sight while everyone else is losing their minds in the replies. <strong>Feels goat man.</strong>
+              </p>
+              <p class="hero-copy-phase phase-2">
+                2027 is the Year of the Goat and GEPE didn't even have to try. No grand speeches, no over-engineered hype, no pretending to be serious—just pure, deadpan goat energy climbing straight to the top of the feed.
+              </p>
+              <p class="hero-copy-phase phase-3">
+                If you're riding with the herd in 2027, you might as well look the part. Scroll right into the PFP Maker below, stack a crown, shades, gold chain, or flaming horns on GEPE, and claim your new avatar.
+              </p>
+            </div>
+
+            <div class="hero-cta-row hero-enter hero-enter-4">
+              <a href="#pfp-studio" class="btn btn-pepe">Build Your PFP &rarr;</a>
+              <button type="button" class="btn btn-gold" id="hero-random-jump">Randomize GEPE</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Scroll Cue -->
+        <a href="#year-of-goat" class="hero-scroll-banner" id="hero-scroll-banner">
+          <span class="scroll-wheel-icon" aria-hidden="true"></span>
+          <span>Scroll for PFP Maker, Game &amp; Lore</span>
+          <span aria-hidden="true">&darr;</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 2027: Gepe Spawned in These Conditions (Two-Panel Pepe Comic Strip) -->
+    <section class="year-band" id="year-of-goat" aria-labelledby="year-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="year-comic-shell reveal-up">
+        <!-- Left Comic Panel: 4AM Spawn Conditions MS-Paint Illustration -->
+        <div class="year-scene-panel">
+          <img
+            src="./assets/gepe-spawn-scene.jpg"
+            alt="GEPE sitting at a messy 4am desk staring at candlestick charts with crushed energy drinks and a tin can"
+            class="year-scene-art"
+          />
+          <div class="year-scene-bubble">yeah i live here now.</div>
+          <div class="year-spawn-tape">SPAWN POINT // 4AM</div>
+        </div>
+
+        <!-- Right Comic Panel: Meme Copy & Spawn Conditions -->
+        <div class="year-copy-panel">
+          <div class="year-kicker">ORIGIN STORY // YEAR OF THE GOAT</div>
+          <h2 class="year-heading" id="year-heading">
+            Gepe <span class="year-heading-accent">Spawned in These Conditions.</span>
+          </h2>
+          <p class="year-body">
+            Everyone was arguing in the replies, timelines were melting down, and nobody had touched grass since last year. Right in the middle of all that noise, 2027 rolled up as the Year of the Goat—and <strong>Gepe spawned in these conditions.</strong>
+          </p>
+          <p class="year-body">
+            No origin movie, no dramatic backstory, no pretending to be serious. Just a green goat staring sideways at the chaos, chewing clover on the hill, and somehow winning anyway. <strong>Feels goat man.</strong>
+          </p>
+
+          <div class="spawn-conditions-row" aria-label="Spawn conditions">
+            <span class="spawn-chip spawn-chip--red">TIMELINE: LOUD</span>
+            <span class="spawn-chip spawn-chip--green">GRASS: TOUCHED</span>
+            <span class="spawn-chip spawn-chip--gold">YEAR: 2027</span>
+          </div>
+
+          <div class="year-cta-wrap">
+            <a href="#pfp-studio" class="btn btn-pepe">Kit Out Your Goat &darr;</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         GEPE PFP MAKER STUDIO
+         =================================================================== -->
+    <section class="studio-section" id="pfp-studio" aria-labelledby="studio-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="section-header reveal-up">
+        <div>
+          <div class="section-index">GEPE PFP MAKER // SUIT UP FOR 2027</div>
+          <h2 class="section-title" id="studio-heading">Customize Your <span class="hl-swipe hl-swipe--gold">GEPE</span></h2>
+        </div>
+        <p class="section-desc">
+          Mix and match custom hats, shades, chains, horn accessories, and mouth gear drawn in GEPE's exact style. Preview as a square or circle avatar and download in crisp 1024&times;1024 PNG.
+        </p>
+      </div>
+
+      <div class="studio-grid">
+        <!-- Left: Live 1024x1024 PFP Canvas -->
+        <div class="studio-stage-card reveal-up">
+          <div class="stage-topbar">
+            <span id="layer-count-badge">0 GEAR EQUIPPED</span>
+            <div class="shape-toggle" role="group" aria-label="Avatar preview shape">
+              <button type="button" class="shape-btn" id="shape-square" aria-pressed="true">Square</button>
+              <button type="button" class="shape-btn" id="shape-circle" aria-pressed="false">Circle</button>
+            </div>
+          </div>
+
+          <div class="stage-canvas-frame">
+            <div class="canvas-mask" id="canvas-mask">
+              <canvas id="pfp-canvas" width="1024" height="1024" aria-label="GEPE PFP live preview"></canvas>
+            </div>
+          </div>
+
+          <div class="equipped-summary" id="equipped-summary">
+            <span class="equipped-empty">Classic GEPE — pick accessories on the right.</span>
+          </div>
+
+          <div class="stage-actions">
+            <button type="button" class="btn btn-gold" id="btn-randomize">&#127922; Randomize</button>
+            <button type="button" class="btn btn-white" id="btn-flip" aria-pressed="false">&#8646; Flip Goat</button>
+            <button type="button" class="btn btn-white" id="btn-reset">&#8634; Reset</button>
+            <button type="button" class="btn btn-white" id="btn-copy">&#128203; Copy PNG</button>
+            <button type="button" class="btn btn-pepe btn-download" id="btn-download">&darr; Download PFP (1024&times;1024 PNG)</button>
+            <button type="button" class="btn btn-white btn-share-x" id="btn-share-x">&#120143; Post on X</button>
+          </div>
+        </div>
+
+        <!-- Right: Category Tabs & Accessory Cards -->
+        <div class="studio-controls-card reveal-up">
+          <div class="category-tabs" role="tablist" aria-label="Accessory Categories" id="category-tabs"></div>
+          <div class="accessory-grid" id="accessory-grid" role="tabpanel"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         PLAYABLE MINI-GAME — GEPE RUN: DODGE THE RED CANDLES
+         =================================================================== -->
+    <section class="game-section" id="gepe-game" aria-labelledby="game-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="section-header reveal-up">
+        <div>
+          <div class="section-index">GEPE ARCADE // SURVIVE THE TIMELINE</div>
+          <h2 class="section-title" id="game-heading">Dodge the <span class="hl-swipe hl-swipe--red">Red Candles</span></h2>
+        </div>
+        <p class="section-desc">
+          Help skinny GEPE hop over giant red candles, FUD signs, and liquidation traps on four wobbly toothpick legs. Tap, click, or press <strong>Space</strong> to jump &amp; double-jump.
+        </p>
+      </div>
+
+      <div class="arcade-shell reveal-up">
+        <div class="arcade-topbar">
+          <div class="arcade-title-pill">GEPE RUN // 2027 EDITION</div>
+          <div class="arcade-hud">
+            <span class="hud-chip">SCORE <strong id="game-score">0000</strong></span>
+            <span class="hud-chip hud-chip--gold">BEST <strong id="game-best">0000</strong></span>
+            <button type="button" class="hud-sound-btn" id="game-sound-btn" aria-pressed="true">&#128266; SFX ON</button>
+          </div>
+        </div>
+
+        <div class="arcade-stage" id="arcade-stage">
+          <canvas id="gepe-game-canvas" width="960" height="400" aria-label="GEPE Run playable mini-game"></canvas>
+
+          <!-- Start / Game Over Overlay -->
+          <div class="arcade-overlay" id="arcade-overlay">
+            <div class="arcade-modal">
+              <div class="arcade-modal-kicker" id="game-overlay-kicker">INSERT ZERO COINS</div>
+              <h3 class="arcade-modal-title" id="game-overlay-title">Ready to Embarrass Yourself?</h3>
+              <p class="arcade-modal-roast" id="game-overlay-roast">
+                Press <strong>Space</strong> or tap <strong>Start Run</strong>. Double-jump over red candles, snack on tin cans, old boots &amp; tendies, and chug warm energy drinks for 4AM Mode.
+              </p>
+              <button type="button" class="btn btn-pepe" id="game-start-btn">&#9654; Start Run</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="arcade-controls-bar">
+          <div class="arcade-legend">
+            <span><strong>SPACE / TAP</strong> Jump &amp; Double-Jump</span>
+            <span>&#129387; Tin Can +15</span>
+            <span>&#129406; Old Boot +20</span>
+            <span>&#127831; Tendie +30</span>
+            <span>&#9889; Energy Drink = 4AM Mode</span>
+          </div>
+          <button type="button" class="btn btn-gold arcade-jump-btn" id="game-jump-btn">JUMP! &uarr;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         CLICKABLE "ANATOMY OF GEPE" LORE BREAKDOWN
+         =================================================================== -->
+    <section class="anatomy-section" id="gepe-anatomy" aria-labelledby="anatomy-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="section-header reveal-up">
+        <div>
+          <div class="section-index">FIELD GUIDE // SPECIMEN #2027</div>
+          <h2 class="section-title" id="anatomy-heading">Anatomy of <span class="hl-swipe hl-swipe--gold">GEPE</span></h2>
+        </div>
+        <p class="section-desc">
+          Click any numbered pin on skinny GEPE to inspect the questionable biology keeping this goat upright.
+        </p>
+      </div>
+
+      <div class="anatomy-shell reveal-up">
+        <!-- Left: Interactive Full-Body Specimen Diagram -->
+        <div class="anatomy-stage">
+          <div class="anatomy-stage-tag">CLICK A PIN TO INSPECT</div>
+          <div class="anatomy-bubble" id="anatomy-bubble">touch the horns, get the vibes.</div>
+
+          <div class="anatomy-diagram" id="anatomy-diagram">
+            <img src="./assets/gepe-full-body.png" alt="Full-body GEPE anatomical diagram" class="anatomy-gepe-img" />
+            <!-- 6 Interactive Pins positioned in exact % coordinates over 464x394 sprite -->
+            <button type="button" class="anatomy-pin is-active" data-part="horns" style="left: 54%; top: 11%;" aria-label="Inspect Horns" aria-pressed="true">1</button>
+            <button type="button" class="anatomy-pin" data-part="eye" style="left: 59%; top: 28%;" aria-label="Inspect Deadpan Eye" aria-pressed="false">2</button>
+            <button type="button" class="anatomy-pin" data-part="snout" style="left: 91%; top: 41%;" aria-label="Inspect Snout" aria-pressed="false">3</button>
+            <button type="button" class="anatomy-pin" data-part="goatee" style="left: 77%; top: 53%;" aria-label="Inspect Goatee" aria-pressed="false">4</button>
+            <button type="button" class="anatomy-pin" data-part="torso" style="left: 26%; top: 58%;" aria-label="Inspect Skinny Chassis" aria-pressed="false">5</button>
+            <button type="button" class="anatomy-pin" data-part="legs" style="left: 41%; top: 82%;" aria-label="Inspect Toothpick Legs" aria-pressed="false">6</button>
+          </div>
+        </div>
+
+        <!-- Right: Comic Lore Inspector Card -->
+        <div class="anatomy-inspector">
+          <div class="anatomy-inspector-body" id="anatomy-card">
+            <div class="anatomy-part-kicker" id="anatomy-kicker">01 // THE HORNS</div>
+            <h3 class="anatomy-part-title" id="anatomy-title">Antennas for Bad Decisions</h3>
+            <p class="anatomy-part-desc" id="anatomy-desc">
+              Dual-curved organic Wi-Fi receivers tuned exclusively to 4am chart alerts and questionable advice. Never been used for self-defense; mostly just poke through beanies.
+            </p>
+            <div class="anatomy-stat-pill" id="anatomy-stat">SIGNAL: 5G DEGEN</div>
+          </div>
+
+          <div class="anatomy-part-pills" id="anatomy-part-pills" role="tablist" aria-label="Anatomy parts">
+            <button type="button" class="anatomy-mini-pill is-active" data-part="horns">1. Horns</button>
+            <button type="button" class="anatomy-mini-pill" data-part="eye">2. Eye</button>
+            <button type="button" class="anatomy-mini-pill" data-part="snout">3. Snout</button>
+            <button type="button" class="anatomy-mini-pill" data-part="goatee">4. Goatee</button>
+            <button type="button" class="anatomy-mini-pill" data-part="torso">5. Body</button>
+            <button type="button" class="anatomy-mini-pill" data-part="legs">6. Legs</button>
+          </div>
+
+          <div class="anatomy-nav-row">
+            <button type="button" class="btn btn-white" id="anatomy-prev">&larr; Prev</button>
+            <button type="button" class="btn btn-gold" id="anatomy-next">Next Part &rarr;</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         ASK GEPE — UNHELPFUL DEGEN 8-BALL
+         =================================================================== -->
+    <section class="oracle-section" id="ask-gepe" aria-labelledby="oracle-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="section-header reveal-up">
+        <div>
+          <div class="section-index">MYSTIC GOAT // ZERO FINANCIAL ADVICE</div>
+          <h2 class="section-title" id="oracle-heading">Ask GEPE <span class="hl-swipe hl-swipe--pepe">Anything</span></h2>
+        </div>
+        <p class="section-desc">
+          Type a burning life or market question—or tap a preset—and let the goat drop a completely unhelpful deadpan verdict.
+        </p>
+      </div>
+
+      <div class="oracle-shell reveal-up">
+        <div class="oracle-left">
+          <div class="oracle-input-row">
+            <input
+              type="text"
+              id="oracle-input"
+              maxlength="90"
+              placeholder="Should I buy the dip at 4am?"
+              aria-label="Ask GEPE a question"
+            />
+            <button type="button" class="btn btn-pepe" id="oracle-ask-btn">Ask GEPE &#127921;</button>
+          </div>
+
+          <div class="oracle-presets" id="oracle-presets" aria-label="Sample questions">
+            <button type="button" class="oracle-preset">Should I buy the dip?</button>
+            <button type="button" class="oracle-preset">Is 2027 my year?</button>
+            <button type="button" class="oracle-preset">Should I go to sleep?</button>
+            <button type="button" class="oracle-preset">Am I gonna make it?</button>
+          </div>
+
+          <div class="oracle-answer-box" id="oracle-answer-box">
+            <div class="oracle-verdict-pill" id="oracle-verdict">VERDICT: WAITING FOR INPUT</div>
+            <p class="oracle-answer-text" id="oracle-answer-text">
+              &ldquo;Ask me literally anything. I can't read charts, but I have very strong feelings about tin cans.&rdquo;
+            </p>
+          </div>
+        </div>
+
+        <button type="button" class="oracle-stage" id="oracle-gepe-btn" aria-label="Click GEPE for a random answer">
+          <div class="oracle-8ball-badge">8-GOAT</div>
+          <img src="./assets/gepe-cutout.png" alt="GEPE the Oracle" class="oracle-gepe-img" id="oracle-gepe-img" />
+          <span class="oracle-tap-hint">Click GEPE to shake</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         JOIN THE HERD & COPY-CA BAR
+         =================================================================== -->
+    <section class="herd-section" id="join-herd" aria-labelledby="herd-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="herd-shell reveal-up">
+        <div class="herd-top">
+          <div>
+            <div class="herd-kicker">COMMUNITY // 2027 HERD</div>
+            <h2 class="herd-title" id="herd-heading">Join the Herd</h2>
+          </div>
+
+          <div class="herd-socials" aria-label="GEPE community links">
+            <a href="#top" class="btn btn-white herd-social-btn" data-social="X / Twitter">&#120143; Twitter / X</a>
+            <a href="#top" class="btn btn-gold herd-social-btn" data-social="DexScreener">&#128200; Chart</a>
+          </div>
+        </div>
+
+        <div class="ca-bar">
+          <span class="ca-label">CA</span>
+          <code class="ca-value" id="ca-value">0x2027GEPE0000FEELS0GOAT0MAN000000002027</code>
+          <button type="button" class="btn btn-gold ca-copy-btn" id="ca-copy-btn">&#128203; Copy CA</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Fun Full-Body GEPE Meme Section -->
+    <section class="next-band" id="next-drops" aria-labelledby="next-heading">
+      <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+        <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+        <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+      </svg>
+      <div class="next-inner reveal-up">
+        <div class="next-copy-col">
+          <div class="next-kicker">CERTIFIED DEGEN SPECIMEN</div>
+          <h2 class="next-title" id="next-heading">
+            Zero Braincells. <span class="next-title-green">Full Conviction.</span>
+          </h2>
+          <p class="next-sub">
+            4am, 12 tabs open, surviving purely on warm energy drinks, dry clover, and terrible decisions. Built like a wet pipe cleaner, staring at charts he can't even read, somehow still up. No thoughts, no plan, just vibes and four wobbly legs. <strong>Feels goat man.</strong>
+          </p>
+
+          <div class="next-chips" aria-label="Gepe degen stats">
+            <span class="next-chip next-chip--live">IQ: ROOM TEMP</span>
+            <span class="next-chip next-chip--cook">SLEEP: OPTIONAL</span>
+            <span class="next-chip next-chip--soon">CONVICTION: UNHINGED</span>
+          </div>
+
+          <div class="next-cta-row">
+            <a href="#pfp-studio" class="btn btn-gold">Cook a PFP &uarr;</a>
+            <a href="#top" class="btn btn-white">Run It Back &uarr;</a>
+          </div>
+        </div>
+
+        <div class="next-gepe-col" aria-hidden="true">
+          <svg class="next-gepe-cloud" viewBox="0 0 180 86" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M20 70C10 70 5 63 5 53C5 44 13 37 22 37C26 21 40 10 58 10C75 10 89 20 93 36C98 33 103 31 110 31C126 31 138 42 140 56C149 58 154 63 154 70H20Z" fill="#FFFFFF" stroke="#121712" stroke-width="4.5" stroke-linejoin="round" />
+          </svg>
+          <div class="next-gepe-actor">
+            <div class="next-gepe-bubble">we are so back.</div>
+            <div class="next-gepe-sprite-wrap">
+              <img src="./assets/gepe-full-body.png" alt="" class="next-gepe-body" id="gepe-full-body-img" />
+              <span class="next-gepe-eyelid"></span>
+            </div>
+          </div>
+          <svg class="next-gepe-hill" viewBox="0 0 460 105" fill="none" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none">
+            <path d="M0 105V48C120 18 240 66 360 36C405 24 438 30 460 26V105H0Z" fill="#3EB54A" stroke="#121712" stroke-width="5" />
+          </svg>
+          <div class="next-gepe-tag">NOT FINANCIAL ADVICE</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <svg class="section-ink-divider" viewBox="0 0 1440 28" preserveAspectRatio="none" aria-hidden="true">
+      <path class="divider-fill" d="M0 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1440 15 L 1440 28 L 0 28 Z" />
+      <path class="divider-stroke" d="M-8 14 Q 120 6, 250 15 T 520 12 T 810 16 T 1120 10 T 1448 15" fill="none" stroke="#121712" stroke-width="4.5" stroke-linecap="round" />
+    </svg>
+
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="footer-logo-link" aria-label="GEPE Home">
+          <img src="./assets/gepe-header-logo.png" alt="GEPE" class="footer-logo-img" />
+        </a>
+        <p class="footer-tagline">2027 is the year of the goat. feels goat man.</p>
+      </div>
+
+      <nav class="footer-links" aria-label="Footer Navigation">
+        <a href="#top">Home</a>
+        <a href="#pfp-studio">PFP Maker</a>
+        <a href="#gepe-game">Game</a>
+        <a href="#gepe-anatomy">Anatomy</a>
+        <a href="#ask-gepe">Ask GEPE</a>
+      </nav>
+
+      <div class="footer-actions">
+        <a
+          href="https://x.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-gold footer-x-btn"
+          aria-label="Follow GEPE on X"
+        >
+          <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
+            <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" fill="currentColor" />
+          </svg>
+          <span>Follow on X</span>
+        </a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>GEPE &bull; 2027 YEAR OF THE GOAT</span>
+      <span>NO PROMISES &bull; ZERO FINANCIAL ADVICE &bull; JUST GOAT VIBES</span>
+    </div>
+  </footer>
+
+  <img src="./assets/gepe-front-horn.png" alt="" id="gepe-front-horn-img" hidden style="display:none !important" />
+  <button type="button" class="back-to-top" id="back-to-top" aria-label="Back to top" title="Back to top">
+    <svg class="sketch-box-svg" viewBox="0 0 74 74" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M8 8 L 38 5 L 66 8 L 69 38 L 65 66 L 35 69 L 7 65 L 5 35 Z" fill="#121712" transform="translate(3.5 3.5)" />
+      <path d="M8 8 L 38 5 L 66 8 L 69 38 L 65 66 L 35 69 L 7 65 L 5 35 Z" fill="#FFD43B" stroke="#121712" stroke-width="3.2" stroke-linejoin="round" />
+    </svg>
+    <img src="./assets/gepe-cutout.png" alt="" class="back-to-top-img" />
+    <span class="back-to-top-label">TOP &uarr;</span>
+  </button>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./ms-paint-accessories.js"></script>
+  <script src="./app.js"></script>
+  <script src="./game.js"></script>
+  <script src="./anatomy.js"></script>
+  <script src="./extras.js"></script>
+</body>
+</html>

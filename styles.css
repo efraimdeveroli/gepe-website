@@ -1,0 +1,3767 @@
+/* ==========================================================================
+   GEPE — Classic Pepe Meme & Comic World Design System (2027 Year of the Goat)
+   Palette: Pepe Emerald, Classic Meme Sky Blue, Warm Meadow Cream, Comic Red, Gold, Ink
+   ========================================================================== */
+
+:root {
+  --pepe: #3eb54a;
+  --pepe-deep: #228b32;
+  --pepe-bright: #5ce066;
+  --pepe-soft: #dff8df;
+  --sky-top: #4aa8ff;
+  --sky-mid: #8fd2ff;
+  --sky-pale: #e8f6ff;
+  --meadow: #f6faf2;
+  --meadow-alt: #e6f2df;
+  --gold: #ffd43b;
+  --gold-deep: #e0a800;
+  --comic-red: #e84838;
+  --ink: #121712;
+  --ink-muted: #465448;
+
+  --font-display: 'Fredoka', 'Arial Rounded MT Bold', system-ui, sans-serif;
+  --font-hand: 'Gochi Hand', 'Comic Sans MS', cursive, sans-serif;
+  --font-marker: 'Permanent Marker', 'Comic Sans MS', cursive, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Space Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --dur-press: 130ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 520ms;
+
+  --border-ink: 3.5px solid var(--ink);
+  --shadow-sm: 4px 4px 0 var(--ink);
+  --shadow-lg: 7px 7px 0 var(--ink);
+  --radius-sm: 14px 4px 16px 6px / 6px 16px 4px 14px;
+  --radius-md: 24px 10px 26px 12px / 12px 26px 10px 24px;
+  --radius-pill: 22px 7px 25px 9px / 9px 24px 7px 22px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--meadow);
+  color: var(--ink);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--meadow);
+  color: var(--ink);
+  overflow-x: clip;
+  position: relative;
+}
+
+img,
+svg,
+canvas {
+  display: block;
+  max-width: 100%;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* ==========================================================================
+   Hand-Drawn Paint-Style Sticky Header
+   ========================================================================== */
+
+.paint-svg-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.site-header {
+  position: fixed;
+  top: 10px;
+  left: 0;
+  right: 0;
+  z-index: 500;
+  padding: 0 18px;
+  pointer-events: none;
+}
+
+.header-dock {
+  max-width: 1250px;
+  margin: 0 auto;
+  padding: 21px 24px 14px 22px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  pointer-events: auto;
+  position: relative;
+  overflow: visible;
+}
+
+/* Hand-drawn wobbly canvas box & tight top crayon strokes behind header content */
+.header-sketch-bg {
+  position: absolute;
+  inset: 0 -6px -4px -6px;
+  width: calc(100% + 12px);
+  height: calc(100% + 4px);
+  z-index: 0;
+  pointer-events: none;
+  filter: url(#paint-ink-wobble);
+}
+
+/* Shared raw hand-drawn MS-Paint SVG box behind nav tray, badge, and CTA */
+.sketch-box-svg {
+  position: absolute;
+  inset: -3px -5px -5px -4px;
+  width: calc(100% + 9px);
+  height: calc(100% + 8px);
+  z-index: 0;
+  pointer-events: none;
+  filter: url(#paint-btn-rough);
+}
+
+.brand-mark,
+.nav-links,
+.header-actions {
+  position: relative;
+  z-index: 2;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  margin: 0;
+  transform: rotate(-1.2deg);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.brand-logo-img {
+  height: 43px;
+  width: auto;
+  display: block;
+  filter: drop-shadow(3px 3px 0 rgba(18, 23, 18, 0.94));
+}
+
+/* Hand-drawn jagged Paint box holding the nav links */
+.nav-links {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: rotate(-0.4deg);
+  font-family: var(--font-hand);
+  font-size: 1.2rem;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+}
+
+.nav-links a {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 3px 12px 5px;
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+  border: 2.5px solid transparent;
+  line-height: 1.05;
+  white-space: nowrap;
+  transition: background-color var(--dur-ui) ease,
+    border-color var(--dur-ui) ease,
+    box-shadow var(--dur-press) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+/* Hand-drawn little ink slashes between links */
+.nav-links a + a::before {
+  content: '/';
+  position: absolute;
+  left: -5px;
+  top: 50%;
+  transform: translateY(-54%) rotate(11deg);
+  font-family: var(--font-hand);
+  font-size: 1rem;
+  color: rgba(18, 23, 18, 0.38);
+  pointer-events: none;
+}
+
+.nav-links a:nth-child(odd) {
+  transform: rotate(-0.6deg);
+}
+
+.nav-links a:nth-child(even) {
+  transform: rotate(0.7deg);
+}
+
+.nav-label {
+  position: relative;
+  z-index: 1;
+}
+
+/* Hand-drawn squiggly marker underline under each link */
+.nav-squiggle {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 0;
+  width: calc(100% - 16px);
+  height: 7px;
+  pointer-events: none;
+  opacity: 0;
+  transform: scaleX(0.45) rotate(-1deg);
+  transform-origin: left center;
+  transition: opacity 180ms ease, transform 220ms var(--ease-out);
+}
+
+.nav-squiggle path {
+  fill: none;
+  stroke: var(--pepe);
+  stroke-width: 3.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nav-links a:nth-child(2) .nav-squiggle path {
+  stroke: var(--comic-red);
+}
+
+.nav-links a:nth-child(3) .nav-squiggle path {
+  stroke: var(--gold-deep);
+}
+
+.nav-links a:nth-child(4) .nav-squiggle path {
+  stroke: var(--sky-top);
+}
+
+.nav-links a:nth-child(5) .nav-squiggle path {
+  stroke: var(--pepe-deep);
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+/* Crooked hand-drawn yellow Paint sticker stamp */
+.year-pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-marker);
+  font-size: 0.72rem;
+  letter-spacing: 0.03em;
+  padding: 6px 13px;
+  background: transparent;
+  color: var(--ink);
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: rotate(-1.3deg);
+  white-space: nowrap;
+}
+
+.year-star-svg,
+.year-pill-text {
+  position: relative;
+  z-index: 1;
+}
+
+.year-star-svg {
+  flex-shrink: 0;
+  transform: rotate(-10deg);
+}
+
+/* Hand-drawn jagged MS-Paint CTA button in navbar */
+.nav-cta {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-family: var(--font-marker);
+  font-size: 0.9rem;
+  letter-spacing: 0.03em;
+  color: #ffffff;
+  text-shadow:
+    1.5px 1.5px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink);
+  padding: 8px 17px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transform: rotate(0.9deg);
+  white-space: nowrap;
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.nav-cta-label,
+.nav-cta-arrow {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-cta-arrow {
+  flex-shrink: 0;
+  filter: drop-shadow(1.5px 1.5px 0 var(--ink));
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.nav-cta:active {
+  transform: translate(2px, 2px) rotate(0.9deg);
+}
+
+.scroll-progress-bar {
+  position: absolute;
+  left: 22px;
+  right: 22px;
+  bottom: 5px;
+  height: 3.5px;
+  width: calc(100% - 44px);
+  z-index: 3;
+  border-radius: 99px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pepe) 0px,
+    var(--pepe) 28px,
+    var(--gold) 28px,
+    var(--gold) 52px,
+    var(--comic-red) 52px,
+    var(--comic-red) 70px
+  );
+  transform-origin: left;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* ==========================================================================
+   Hand-Drawn MS-Paint Buttons (Sitewide)
+   ========================================================================== */
+
+.btn {
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 0.92rem;
+  letter-spacing: 0.025em;
+  padding: 10px 19px;
+  background: transparent;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  transition: transform var(--dur-press) var(--ease-out),
+    color var(--dur-ui) ease;
+}
+
+.btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--btn-bg, #fffdf6);
+  border: 3.2px solid var(--ink);
+  border-radius: 18px 5px 20px 7px / 7px 20px 5px 18px;
+  box-shadow: 4px 4px 0 var(--ink);
+  filter: url(#paint-btn-rough);
+  transition: background-color var(--dur-ui) ease,
+    box-shadow var(--dur-press) var(--ease-out);
+}
+
+.btn:active {
+  transform: translate(3px, 3px);
+}
+
+.btn:active::before {
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+.btn-pepe {
+  --btn-bg: var(--pepe);
+  color: #ffffff;
+  text-shadow:
+    1.5px 1.5px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink);
+}
+
+.btn-gold {
+  --btn-bg: var(--gold);
+  color: var(--ink);
+}
+
+.btn-red {
+  --btn-bg: var(--comic-red);
+  color: #ffffff;
+  text-shadow:
+    1.5px 1.5px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink);
+}
+
+.btn-white {
+  --btn-bg: #fffdf6;
+  color: var(--ink);
+}
+
+.btn[aria-pressed='true'] {
+  --btn-bg: var(--pepe);
+  color: #ffffff;
+  text-shadow:
+    1.5px 1.5px 0 var(--ink),
+    -1px -1px 0 var(--ink),
+    1px -1px 0 var(--ink),
+    -1px 1px 0 var(--ink);
+}
+
+.btn[aria-pressed='true']::before {
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+/* ==========================================================================
+   HERO STAGE — 2027 YEAR OF THE GOAT (Flush into Marquee, Zero Blank Gap)
+   ========================================================================== */
+
+.hero-scroll-track {
+  position: relative;
+  height: auto;
+}
+
+.hero-sticky-stage {
+  position: relative;
+  height: clamp(620px, 86svh, 780px);
+  min-height: 620px;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  background: linear-gradient(180deg, #4aa8ff 0%, #8cd3ff 56%, #d9f3ff 100%);
+}
+
+/* Sunset Sky Wash that crossfades in during Act II (2027 rise) */
+.hero-sunset-wash {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  opacity: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #ff7a3d 0%, #ffb74d 50%, #fff0a8 100%);
+  will-change: opacity;
+}
+
+/* Layer 1: Giant Comic Sun */
+.layer-sun {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.pepe-sun {
+  position: absolute;
+  top: 12%;
+  right: 5%;
+  width: clamp(94px, 11vw, 150px);
+  height: clamp(94px, 11vw, 150px);
+  border-radius: 50%;
+  background: var(--gold);
+  border: 4px solid var(--ink);
+  box-shadow: 0 0 0 12px rgba(255, 212, 59, 0.28);
+}
+
+/* Layer 2: Drifting Comic Clouds */
+.layer-clouds {
+  position: absolute;
+  inset: 0;
+  z-index: 8;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.cloud-svg {
+  position: absolute;
+  will-change: transform;
+}
+
+.cloud-a {
+  top: 14%;
+  left: 5%;
+  width: clamp(120px, 14vw, 195px);
+}
+
+.cloud-b {
+  top: 16%;
+  left: 41%;
+  width: clamp(105px, 12vw, 170px);
+}
+
+.cloud-c {
+  top: 35%;
+  right: 1.5%;
+  width: clamp(100px, 11vw, 155px);
+}
+
+/* Layer 3: COLOSSAL "2027" RISING MONUMENT BEHIND HILLS */
+.layer-year-monument {
+  position: absolute;
+  inset: 0;
+  z-index: 12;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding-bottom: 12vh;
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
+.year-monument-text {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(8rem, 26vw, 24rem);
+  line-height: 0.82;
+  letter-spacing: -0.04em;
+  color: var(--gold);
+  -webkit-text-stroke: 6px var(--ink);
+  text-shadow: 10px 10px 0 var(--ink);
+  user-select: none;
+}
+
+/* Layer 4: Rolling Pepe Meadow Hills (Back & Mid) */
+.layer-hills-back,
+.layer-hills-front {
+  position: absolute;
+  left: -4%;
+  right: -4%;
+  bottom: -2%;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.layer-hills-back {
+  z-index: 15;
+}
+
+.layer-hills-front {
+  z-index: 26;
+}
+
+.layer-hills-back svg,
+.layer-hills-front svg {
+  width: 100%;
+  height: auto;
+}
+
+/* Layer 5: HERO GEPE + Classic Comic Speech Bubble */
+.layer-gepe {
+  position: absolute;
+  inset: 0;
+  z-index: 22;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: clamp(3.5rem, 8.5vw, 10.5vw);
+  padding-top: 24px;
+  pointer-events: none;
+}
+
+.gepe-hero-wrap {
+  position: relative;
+  width: clamp(340px, 48vw, 640px);
+  will-change: transform;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(9px 11px 0 rgba(18, 23, 18, 0.9));
+}
+
+.gepe-hero-img {
+  width: 100%;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  user-select: none;
+}
+
+.comic-bubble {
+  position: absolute;
+  top: -12px;
+  right: 22%;
+  background: #ffffff;
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: 20px;
+  padding: 10px 18px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.95rem, 1.4vw, 1.2rem);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  transform: rotate(3deg);
+  transition: transform 220ms var(--ease-out);
+}
+
+.comic-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -12px;
+  left: 28px;
+  width: 18px;
+  height: 18px;
+  background: #ffffff;
+  border-right: 3px solid var(--ink);
+  border-bottom: 3px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+/* Layer 6: Flying Comic Stamps that sweep across on scroll */
+.layer-stamps {
+  position: absolute;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.comic-stamp {
+  position: absolute;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  padding: 8px 16px;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  white-space: nowrap;
+  will-change: transform, opacity;
+}
+
+.stamp-1 {
+  top: 23%;
+  left: 44%;
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.stamp-2 {
+  bottom: 20%;
+  right: 6%;
+  background: var(--comic-red);
+  color: #ffffff;
+}
+
+/* Layer 7: Editorial Copy Panel (Left — compact and close to GEPE) */
+.hero-copy-container {
+  position: relative;
+  z-index: 35;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 86px 28px 40px;
+  pointer-events: none;
+}
+
+.hero-copy-card {
+  max-width: clamp(320px, 34vw, 415px);
+  pointer-events: auto;
+  background: rgba(255, 255, 255, 0.96);
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: 6px 6px 0 var(--ink);
+  padding: 20px 22px 20px;
+  will-change: transform;
+}
+
+.hero-act-label {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--pepe-soft);
+  color: var(--pepe-deep);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  margin-bottom: 8px;
+}
+
+.hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.3rem, 3.8vw, 3.35rem);
+  line-height: 0.94;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+
+.hero-title-green {
+  color: var(--pepe-deep);
+}
+
+.hero-subhead {
+  margin: 7px 0 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(0.98rem, 1.35vw, 1.14rem);
+  color: var(--comic-red);
+  letter-spacing: -0.01em;
+}
+
+.hero-copy-stage {
+  position: relative;
+  min-height: 112px;
+  margin: 10px 0 16px;
+}
+
+.hero-copy-phase {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.48;
+  color: var(--ink-muted);
+  font-weight: 500;
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 280ms var(--ease-out), transform 280ms var(--ease-out);
+  pointer-events: none;
+}
+
+.hero-copy-stage[data-act='1'] .phase-1,
+.hero-copy-stage[data-act='2'] .phase-2,
+.hero-copy-stage[data-act='3'] .phase-3 {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.goat-facts-strip {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.goat-fact {
+  background: var(--meadow);
+  border: 2px solid var(--ink);
+  border-radius: 10px;
+  padding: 7px 10px;
+}
+
+.goat-fact-k {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+
+.goat-fact-v {
+  display: block;
+  font-family: var(--font-display);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 2px;
+}
+
+.stamp-3 {
+  bottom: 9%;
+  right: 18%;
+  background: #ffffff;
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  z-index: 36;
+}
+
+.hero-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.hero-cta-row .btn {
+  padding: 9px 15px;
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   PROMINENT SCROLL PROGRESS RAIL & BOTTOM SCROLL INDICATOR
+   ========================================================================== */
+
+.hero-scroll-rail {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 42;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  background: rgba(255, 255, 255, 0.92);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  padding: 12px 9px;
+  box-shadow: var(--shadow-sm);
+}
+
+.rail-track {
+  width: 6px;
+  height: 120px;
+  background: var(--meadow-alt);
+  border: 1.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  position: relative;
+}
+
+.rail-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 100%;
+  background: var(--pepe);
+  transform-origin: top;
+  transform: scaleY(0);
+  will-change: transform;
+}
+
+.rail-step {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 2px solid var(--ink);
+  background: #ffffff;
+  transition: background-color 200ms ease, transform 200ms var(--ease-out);
+}
+
+.rail-step.is-active {
+  background: var(--gold);
+  transform: scale(1.25);
+}
+
+.rail-pct {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+/* Prominent Bottom Center Scroll Prompt Pill */
+.hero-scroll-banner {
+  position: absolute;
+  bottom: 36px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 42;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--gold);
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  box-shadow: var(--shadow-sm);
+  font-family: var(--font-marker);
+  font-weight: 400;
+  font-size: 0.9rem;
+  letter-spacing: 0.02em;
+  pointer-events: auto;
+  white-space: nowrap;
+  transition: opacity 260ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.hero-scroll-banner.is-hidden {
+  opacity: 0;
+  transform: translate(-50%, 16px);
+  pointer-events: none;
+}
+
+.scroll-wheel-icon {
+  width: 20px;
+  height: 30px;
+  border: 2.5px solid var(--ink);
+  border-radius: 12px;
+  background: #ffffff;
+  position: relative;
+}
+
+.scroll-wheel-icon::after {
+  content: '';
+  position: absolute;
+  top: 5px;
+  left: 50%;
+  width: 4px;
+  height: 7px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--ink);
+  animation: wheelDrop 1.4s var(--ease-in-out) infinite;
+}
+
+@keyframes wheelDrop {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  65% { transform: translateY(9px); opacity: 0.25; }
+}
+
+/* Hero load entrance */
+.hero-enter {
+  opacity: 0;
+  transform: translateY(16px);
+  animation: heroReveal 520ms var(--ease-out) forwards;
+}
+
+.hero-enter-2 { animation-delay: 65ms; }
+.hero-enter-3 { animation-delay: 130ms; }
+.hero-enter-4 { animation-delay: 195ms; }
+
+@keyframes heroReveal {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ==========================================================================
+   2027 Year of the Goat Banner Ribbon + Manifesto Strip
+   ========================================================================== */
+
+.pepe-marquee {
+  background: var(--pepe);
+  color: #ffffff;
+  border-top: var(--border-ink);
+  border-bottom: var(--border-ink);
+  overflow: hidden;
+  padding: 14px 0;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  gap: 36px;
+  animation: marqueeRun 20s linear infinite;
+  will-change: transform;
+}
+
+.marquee-item {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.05rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 36px;
+}
+
+.marquee-star {
+  color: var(--gold);
+}
+
+@keyframes marqueeRun {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ==========================================================================
+   2027 Origin Story — Two-Panel Pepe Comic Strip ("Gepe Spawned in These Conditions")
+   ========================================================================== */
+
+.year-band {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 76px 24px 20px;
+  scroll-margin-top: 86px;
+}
+
+.year-comic-shell {
+  display: grid;
+  grid-template-columns: minmax(290px, 430px) 1fr;
+  background: #fdfbf4;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+/* Left Panel: 4AM Spawn Conditions MS-Paint Illustration */
+.year-scene-panel {
+  position: relative;
+  min-height: 360px;
+  background: #2f434a;
+  border-right: var(--border-ink);
+  overflow: hidden;
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  padding: 0;
+}
+
+.year-scene-art {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.year-scene-bubble {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  z-index: 7;
+  background: #fffdf6;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 6px 13px;
+  font-family: var(--font-display);
+  font-size: 0.96rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(2.5deg);
+}
+
+.year-scene-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 24px;
+  width: 14px;
+  height: 14px;
+  background: #fffdf6;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.year-spawn-tape {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  z-index: 8;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 8px;
+  padding: 5px 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+/* Right Panel: Comic Copy & Spawn Condition Chips */
+.year-copy-panel {
+  position: relative;
+  padding: 36px 40px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #fdfbf4;
+}
+
+.year-copy-panel::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pepe) 0px,
+    var(--pepe) 20px,
+    var(--gold) 20px,
+    var(--gold) 40px,
+    var(--sky-top) 40px,
+    var(--sky-top) 60px
+  );
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.year-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--pepe-soft);
+  color: var(--pepe-deep);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.year-heading {
+  margin: 0 0 14px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  line-height: 0.98;
+  letter-spacing: -0.02em;
+}
+
+.year-heading-accent {
+  color: var(--pepe-deep);
+}
+
+.year-body {
+  margin: 0 0 12px;
+  color: var(--ink-muted);
+  font-size: 1.03rem;
+  line-height: 1.58;
+  max-width: 620px;
+}
+
+.year-body:last-of-type {
+  margin-bottom: 22px;
+}
+
+.spawn-conditions-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 22px;
+}
+
+.spawn-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.spawn-chip--red {
+  background: #ffe2de;
+  color: #8f1d14;
+  transform: rotate(-1deg);
+}
+
+.spawn-chip--green {
+  background: var(--pepe-soft);
+  color: var(--pepe-deep);
+  transform: rotate(1deg);
+}
+
+.spawn-chip--gold {
+  background: var(--gold);
+  color: var(--ink);
+  transform: rotate(-1deg);
+}
+
+.year-cta-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ==========================================================================
+   GEPE PFP MAKER STUDIO
+   ========================================================================== */
+
+.studio-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 72px 24px 104px;
+  scroll-margin-top: 86px;
+}
+
+.section-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 34px;
+}
+
+.section-index {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--pepe-deep);
+  margin-bottom: 8px;
+}
+
+.section-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2.2rem, 4.4vw, 3.4rem);
+  line-height: 0.96;
+}
+
+.section-desc {
+  max-width: 440px;
+  margin: 0;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.55;
+}
+
+.studio-grid {
+  display: grid;
+  grid-template-columns: minmax(320px, 460px) 1fr;
+  gap: 28px;
+  align-items: start;
+}
+
+.studio-stage-card {
+  position: relative;
+  top: 0;
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.stage-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--pepe);
+  color: #ffffff;
+  border-bottom: var(--border-ink);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.shape-toggle {
+  display: inline-flex;
+  background: rgba(18, 23, 18, 0.25);
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-pill);
+  padding: 2px;
+  gap: 2px;
+}
+
+.shape-btn {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+  transition: background-color var(--dur-ui) ease, color var(--dur-ui) ease;
+}
+
+.shape-btn[aria-pressed='true'] {
+  background: var(--gold);
+  color: var(--ink);
+}
+
+.stage-canvas-frame {
+  position: relative;
+  aspect-ratio: 1 / 1;
+  width: 100%;
+  padding: 14px;
+  background: var(--meadow-alt);
+  display: grid;
+  place-items: center;
+}
+
+.canvas-mask {
+  width: 100%;
+  height: 100%;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background-image:
+    linear-gradient(45deg, #d7e5d0 25%, transparent 25%),
+    linear-gradient(-45deg, #d7e5d0 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #d7e5d0 75%),
+    linear-gradient(-45deg, transparent 75%, #d7e5d0 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+  background-color: #ffffff;
+  transition: border-radius 240ms var(--ease-out);
+}
+
+.canvas-mask.is-circle {
+  border-radius: 50%;
+}
+
+#pfp-canvas {
+  width: 100%;
+  height: 100%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  transition: transform 160ms var(--ease-out);
+}
+
+#pfp-canvas.is-popping {
+  transform: scale(0.97);
+}
+
+.equipped-summary {
+  padding: 12px 16px;
+  background: #ffffff;
+  border-top: var(--border-ink);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-height: 48px;
+  align-items: center;
+}
+
+.equipped-tag {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  background: var(--pepe-soft);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.equipped-tag button {
+  font-weight: 700;
+  line-height: 1;
+  color: var(--comic-red);
+}
+
+.equipped-empty {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+.stage-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 14px 16px 20px;
+  background: #ffffff;
+  border-top: 2px dashed rgba(18, 23, 18, 0.18);
+}
+
+.stage-actions .btn-download {
+  grid-column: 1 / -1;
+  padding: 12px 18px;
+  font-size: 0.94rem;
+}
+
+/* Right: Category Tabs & Accessory Shelf */
+.studio-controls-card {
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.category-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  padding: 14px 16px;
+  background: var(--meadow-alt);
+  border-bottom: var(--border-ink);
+}
+
+.cat-tab {
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 700;
+  padding: 6px 13px;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-pill);
+  background: #ffffff;
+  color: var(--ink);
+  transition: transform var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease,
+    color var(--dur-ui) ease,
+    box-shadow var(--dur-press) var(--ease-out);
+}
+
+.cat-tab:active {
+  transform: scale(0.95);
+}
+
+.cat-tab[aria-selected='true'] {
+  background: var(--pepe);
+  color: #ffffff;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.accessory-grid {
+  padding: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(126px, 1fr));
+  gap: 12px;
+}
+
+.acc-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 10px 12px;
+  background: #ffffff;
+  border: 2.5px solid var(--ink);
+  border-radius: var(--radius-sm);
+  text-align: center;
+  transition: transform var(--dur-press) var(--ease-out),
+    box-shadow var(--dur-press) var(--ease-out),
+    background-color var(--dur-ui) ease;
+}
+
+.acc-card:active {
+  transform: scale(0.96);
+}
+
+.acc-card.is-selected {
+  background: var(--gold);
+  box-shadow: var(--shadow-sm);
+  position: relative;
+}
+
+.acc-card.is-selected::after {
+  content: 'ON';
+  position: absolute;
+  top: 7px;
+  right: 7px;
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  font-weight: 700;
+  background: var(--pepe);
+  color: #ffffff;
+  border: 2px solid var(--ink);
+  padding: 1px 6px;
+  border-radius: var(--radius-pill);
+}
+
+.acc-thumb {
+  width: 96px;
+  height: 96px;
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  background: #ffffff;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.acc-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+/* ==========================================================================
+   GEPE ARCADE — Playable Comic Mini-Game ("Dodge the Red Candles")
+   ========================================================================== */
+
+.game-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 20px 24px 96px;
+  scroll-margin-top: 86px;
+}
+
+.arcade-shell {
+  background: #fdfbf4;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.arcade-topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 18px;
+  background: var(--ink);
+  color: #ffffff;
+  border-bottom: var(--border-ink);
+}
+
+.arcade-title-pill {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+
+.arcade-hud {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.hud-chip {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  background: #232c23;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-pill);
+  color: #ffffff;
+}
+
+.hud-chip strong {
+  color: var(--pepe-bright);
+  margin-left: 4px;
+}
+
+.hud-chip--gold strong {
+  color: var(--gold);
+}
+
+.hud-sound-btn {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 5px 12px;
+  background: var(--pepe);
+  color: #ffffff;
+  border: 2px solid #ffffff;
+  border-radius: var(--radius-pill);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease;
+}
+
+.hud-sound-btn[aria-pressed='false'] {
+  background: #3a443a;
+  color: #c5d1c5;
+}
+
+.hud-sound-btn:active {
+  transform: scale(0.95);
+}
+
+.arcade-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 400;
+  min-height: 260px;
+  background: #6cc4ff;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+#gepe-game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.arcade-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(18, 23, 18, 0.45);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  transition: opacity 200ms var(--ease-out);
+}
+
+.arcade-overlay.is-hidden {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.arcade-modal {
+  max-width: 460px;
+  width: 100%;
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 22px 24px 24px;
+  text-align: center;
+}
+
+.arcade-modal-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 3px 11px;
+  margin-bottom: 10px;
+}
+
+.arcade-modal-title {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2.8vw, 1.9rem);
+  line-height: 1.05;
+}
+
+.arcade-modal-roast {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.arcade-controls-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--meadow-alt);
+  border-top: var(--border-ink);
+}
+
+.arcade-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.arcade-jump-btn {
+  min-width: 140px;
+  padding: 11px 24px;
+  font-family: var(--font-display);
+  font-size: 1rem;
+}
+
+/* ==========================================================================
+   CLICKABLE "ANATOMY OF GEPE" LORE BREAKDOWN
+   ========================================================================== */
+
+.anatomy-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px 96px;
+  scroll-margin-top: 86px;
+}
+
+.anatomy-shell {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  background: #fdfbf4;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.anatomy-stage {
+  position: relative;
+  padding: 58px 28px 34px;
+  background: linear-gradient(180deg, #6cc4ff 0%, #b5e4ff 68%, #dff8df 100%);
+  border-right: var(--border-ink);
+  display: grid;
+  place-items: center;
+  min-height: 440px;
+}
+
+.anatomy-stage-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--ink);
+  color: var(--gold);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 5px 11px;
+}
+
+.anatomy-bubble {
+  position: absolute;
+  top: 16px;
+  right: 18px;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 7px 14px;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  font-weight: 700;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(2deg);
+  transition: transform 180ms var(--ease-out);
+  max-width: 260px;
+}
+
+.anatomy-bubble.is-popping {
+  transform: rotate(2deg) scale(1.06);
+}
+
+.anatomy-diagram {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  aspect-ratio: 464 / 394;
+}
+
+.anatomy-gepe-img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(7px 9px 0 rgba(18, 23, 18, 0.88));
+}
+
+.anatomy-pin {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-weight: 700;
+  display: grid;
+  place-items: center;
+  z-index: 6;
+  transition: transform 160ms var(--ease-out),
+    background-color 160ms ease,
+    box-shadow 160ms var(--ease-out);
+}
+
+.anatomy-pin.is-active {
+  background: var(--gold);
+  transform: translate(-50%, -50%) scale(1.2);
+  box-shadow: 0 0 0 6px rgba(255, 212, 59, 0.45), 3px 3px 0 var(--ink);
+  z-index: 9;
+}
+
+.anatomy-pin:active {
+  transform: translate(-50%, -50%) scale(1.04);
+}
+
+/* Right Comic Lore Inspector Panel */
+.anatomy-inspector {
+  position: relative;
+  padding: 36px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  background: #fdfbf4;
+}
+
+.anatomy-inspector::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pepe) 0px,
+    var(--pepe) 20px,
+    var(--gold) 20px,
+    var(--gold) 40px,
+    var(--sky-top) 40px,
+    var(--sky-top) 60px
+  );
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.anatomy-inspector-body {
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out);
+}
+
+.anatomy-inspector-body.is-swapping {
+  opacity: 0.35;
+  transform: translateY(6px);
+}
+
+.anatomy-part-kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  background: var(--pepe-soft);
+  color: var(--pepe-deep);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.anatomy-part-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-size: clamp(1.55rem, 2.6vw, 2.1rem);
+  line-height: 1.04;
+}
+
+.anatomy-part-desc {
+  margin: 0 0 18px;
+  color: var(--ink-muted);
+  font-size: 1rem;
+  line-height: 1.58;
+  min-height: 96px;
+}
+
+.anatomy-stat-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  padding: 6px 13px;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-1deg);
+}
+
+.anatomy-part-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.anatomy-mini-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 11px;
+  background: #ffffff;
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  transition: background-color 150ms ease, transform 130ms var(--ease-out);
+}
+
+.anatomy-mini-pill.is-active {
+  background: var(--pepe);
+  color: #ffffff;
+  box-shadow: 2px 2px 0 var(--ink);
+}
+
+.anatomy-nav-row {
+  display: flex;
+  gap: 10px;
+}
+
+.anatomy-nav-row .btn {
+  flex: 1;
+}
+
+/* ==========================================================================
+   ASK GEPE — UNHELPFUL DEGEN 8-BALL
+   ========================================================================== */
+
+.oracle-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 12px 24px 96px;
+  scroll-margin-top: 86px;
+}
+
+.oracle-shell {
+  display: grid;
+  grid-template-columns: 1.25fr minmax(260px, 380px);
+  background: #fdfbf4;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+}
+
+.oracle-left {
+  position: relative;
+  padding: 34px 36px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  justify-content: center;
+}
+
+.oracle-left::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pepe) 0px,
+    var(--pepe) 20px,
+    var(--gold) 20px,
+    var(--gold) 40px,
+    var(--sky-top) 40px,
+    var(--sky-top) 60px
+  );
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.oracle-input-row {
+  display: flex;
+  gap: 10px;
+}
+
+.oracle-input-row input {
+  flex: 1;
+  min-width: 0;
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  padding: 12px 16px;
+  background: #ffffff;
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-pill);
+  outline: none;
+  transition: box-shadow var(--dur-ui) ease;
+}
+
+.oracle-input-row input:focus {
+  box-shadow: 3px 3px 0 var(--pepe);
+}
+
+.oracle-presets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.oracle-preset {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  background: var(--meadow-alt);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  transition: background-color 150ms ease, transform 130ms var(--ease-out);
+}
+
+.oracle-preset:active {
+  transform: scale(0.96);
+}
+
+.oracle-answer-box {
+  background: #ffffff;
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-sm);
+  padding: 18px 20px;
+  transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out);
+}
+
+.oracle-answer-box.is-popping {
+  transform: scale(0.98);
+}
+
+.oracle-verdict-pill {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 3px 10px;
+  margin-bottom: 10px;
+}
+
+.oracle-answer-text {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+  line-height: 1.25;
+  color: var(--ink);
+}
+
+.oracle-stage {
+  position: relative;
+  background: radial-gradient(circle at 50% 48%, #2a3a2c 0%, #121712 85%);
+  border-left: var(--border-ink);
+  padding: 28px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  min-height: 310px;
+  overflow: hidden;
+}
+
+.oracle-8ball-badge {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 10px;
+  transform: rotate(3deg);
+}
+
+.oracle-gepe-img {
+  width: 78%;
+  max-width: 240px;
+  height: auto;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(0 0 24px rgba(92, 224, 102, 0.4));
+  transition: transform 220ms var(--ease-out);
+}
+
+.oracle-gepe-img.is-shaking {
+  animation: goatShake 360ms var(--ease-out);
+}
+
+@keyframes goatShake {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-11deg) scale(1.06); }
+  50% { transform: rotate(10deg) scale(1.08); }
+  75% { transform: rotate(-6deg) scale(1.04); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.oracle-tap-hint {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--pepe-bright);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ==========================================================================
+   JOIN THE HERD & COPY-CA BAR
+   ========================================================================== */
+
+.herd-section {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px 88px;
+  scroll-margin-top: 86px;
+}
+
+.herd-shell {
+  background: var(--pepe);
+  color: #ffffff;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  padding: 32px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.herd-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.herd-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.herd-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 4vw, 3rem);
+  line-height: 0.96;
+  color: #ffffff;
+}
+
+.herd-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.ca-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  color: var(--ink);
+  border: var(--border-ink);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px 10px 14px;
+  box-shadow: var(--shadow-sm);
+}
+
+.ca-label {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: var(--ink);
+  color: var(--gold);
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+
+.ca-value {
+  flex: 1;
+  min-width: 200px;
+  font-family: var(--font-mono);
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--ink);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+.ca-copy-btn {
+  padding: 9px 18px;
+  font-size: 0.86rem;
+}
+
+/* ==========================================================================
+   Footer & Comic Finale Band (Featuring Skinny Full-Body GEPE)
+   ========================================================================== */
+
+.next-band {
+  position: relative;
+  background: linear-gradient(180deg, #5eb8ff 0%, #9ad9ff 62%, #d9f3ff 100%);
+  color: var(--ink);
+  border-top: var(--border-ink);
+  padding: 76px 24px 84px;
+  overflow: hidden;
+}
+
+.next-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  background: #fdfbf4;
+  border: var(--border-ink);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-lg);
+  display: grid;
+  grid-template-columns: 1.15fr minmax(280px, 430px);
+  overflow: hidden;
+}
+
+.next-copy-col {
+  position: relative;
+  padding: 38px 40px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.next-copy-col::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--pepe) 0px,
+    var(--pepe) 20px,
+    var(--gold) 20px,
+    var(--gold) 40px,
+    var(--sky-top) 40px,
+    var(--sky-top) 60px
+  );
+  border-bottom: 2.5px solid var(--ink);
+}
+
+.next-kicker {
+  display: inline-block;
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+  padding: 4px 12px;
+  margin-bottom: 12px;
+}
+
+.next-title {
+  margin: 0 0 12px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(2rem, 3.8vw, 2.9rem);
+  line-height: 0.96;
+}
+
+.next-title-green {
+  color: var(--pepe-deep);
+}
+
+.next-sub {
+  margin: 0 0 20px;
+  color: var(--ink-muted);
+  max-width: 560px;
+  font-size: 1.03rem;
+  line-height: 1.58;
+}
+
+.next-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.next-chip {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 6px 12px;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.next-chip--live {
+  background: var(--pepe-soft);
+  color: var(--pepe-deep);
+  transform: rotate(-1deg);
+}
+
+.next-chip--cook {
+  background: var(--gold);
+  color: var(--ink);
+  transform: rotate(1deg);
+}
+
+.next-chip--soon {
+  background: var(--sky-pale);
+  color: #164978;
+  transform: rotate(-1deg);
+}
+
+.next-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* Right Scene Column: Skinny Full-Body GEPE standing on a hill */
+.next-gepe-col {
+  position: relative;
+  min-height: 330px;
+  background: linear-gradient(180deg, #52b0ff 0%, #9fdcff 64%, #d9f3ff 100%);
+  border-left: var(--border-ink);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+}
+
+.next-gepe-cloud {
+  position: absolute;
+  top: 20px;
+  left: 18px;
+  width: 106px;
+  z-index: 2;
+}
+
+.next-gepe-actor {
+  position: relative;
+  z-index: 5;
+  width: 78%;
+  max-width: 315px;
+  margin-bottom: 26px;
+}
+
+.next-gepe-bubble {
+  position: absolute;
+  top: -34px;
+  right: 2%;
+  z-index: 7;
+  background: #ffffff;
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  border-radius: 16px;
+  padding: 6px 14px;
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 700;
+  white-space: nowrap;
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(2.5deg);
+  animation: gepe-bubble-bob 4.6s ease-in-out infinite;
+}
+
+.next-gepe-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -9px;
+  left: 26px;
+  width: 14px;
+  height: 14px;
+  background: #fffdf6;
+  border-right: 2.5px solid var(--ink);
+  border-bottom: 2.5px solid var(--ink);
+  transform: rotate(45deg);
+}
+
+.next-gepe-hill {
+  position: absolute;
+  left: -4%;
+  width: 108%;
+  max-width: none;
+  bottom: -2px;
+  z-index: 3;
+}
+
+.next-gepe-sprite-wrap {
+  position: relative;
+  width: 100%;
+  transform-origin: 45% 96%;
+  animation: gepe-body-shift 4.6s ease-in-out infinite;
+}
+
+.next-gepe-body {
+  position: relative;
+  width: 100%;
+  display: block;
+  filter:
+    drop-shadow(3px 0 0 #ffffff)
+    drop-shadow(-3px 0 0 #ffffff)
+    drop-shadow(0 3px 0 #ffffff)
+    drop-shadow(0 -3px 0 #ffffff)
+    drop-shadow(6px 8px 0 rgba(18, 23, 18, 0.9));
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+/* Pixel-aligned blinking green eyelid locked to GEPE's eye */
+.next-gepe-eyelid {
+  position: absolute;
+  left: 55.1%;
+  top: 24.1%;
+  width: 7.2%;
+  height: 5.4%;
+  z-index: 6;
+  background: #24b24a;
+  border-bottom: 2.2px solid #121712;
+  border-radius: 40% 40% 35% 35%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  pointer-events: none;
+  animation: gepe-blink 5.4s ease-in-out infinite;
+}
+
+@keyframes gepe-body-shift {
+  0%, 100% {
+    transform: translate3d(0px, 0px, 0) rotate(0deg);
+  }
+  28% {
+    transform: translate3d(2px, -2px, 0) rotate(1.1deg);
+  }
+  58% {
+    transform: translate3d(-2px, 0px, 0) rotate(-1.2deg);
+  }
+  82% {
+    transform: translate3d(1px, -1px, 0) rotate(0.6deg);
+  }
+}
+
+@keyframes gepe-bubble-bob {
+  0%, 100% {
+    transform: translateY(0px) rotate(2.5deg);
+  }
+  50% {
+    transform: translateY(-3px) rotate(1.2deg);
+  }
+}
+
+@keyframes gepe-blink {
+  0%, 44%, 49%, 86%, 90%, 94%, 100% {
+    transform: scaleY(0);
+    opacity: 0;
+  }
+  46%, 47%, 88%, 92% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+.next-gepe-tag {
+  position: absolute;
+  right: 14px;
+  bottom: 12px;
+  z-index: 8;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: var(--gold);
+  color: var(--ink);
+  border: 2px solid var(--ink);
+  border-radius: 8px;
+  padding: 4px 9px;
+  box-shadow: 2px 2px 0 var(--ink);
+  transform: rotate(-2deg);
+}
+
+.site-footer {
+  --divider-fill: #fff9e8;
+  position: relative;
+  overflow: visible;
+  background-color: #fff9e8;
+  background-image: radial-gradient(rgba(18, 23, 18, 0.09) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+  color: var(--ink);
+  padding: 46px 24px 30px;
+  border-bottom: 8px solid var(--pepe);
+}
+
+.footer-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.footer-brand {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.footer-logo-link {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  transform: rotate(-1.5deg);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.footer-logo-img {
+  height: 46px;
+  width: auto;
+  filter: drop-shadow(3px 3px 0 rgba(18, 23, 18, 0.92));
+}
+
+.footer-tagline {
+  margin: 0;
+  font-family: var(--font-hand);
+  font-size: 1.15rem;
+  color: var(--ink-muted);
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+}
+
+.footer-links a {
+  position: relative;
+  padding: 2px 4px;
+  transition: transform var(--dur-press) var(--ease-out), color var(--dur-ui) ease;
+}
+
+.footer-links a + a::before {
+  content: '/';
+  position: absolute;
+  left: -10px;
+  color: rgba(18, 23, 18, 0.35);
+  pointer-events: none;
+}
+
+.footer-links a:hover {
+  color: var(--pepe-deep);
+  transform: translateY(-1px) rotate(-1.5deg);
+}
+
+.footer-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-x-btn {
+  padding: 9px 18px;
+  font-size: 0.88rem;
+  transform: rotate(1.2deg);
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 26px auto 0;
+  padding-top: 16px;
+  border-top: 3px dashed rgba(18, 23, 18, 0.25);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-family: var(--font-hand);
+  font-size: 0.98rem;
+  color: var(--ink-muted);
+}
+
+/* Scroll Reveal */
+.reveal-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity var(--dur-reveal) var(--ease-out),
+    transform var(--dur-reveal) var(--ease-out);
+}
+
+.reveal-up.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Toast */
+.toast {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translate(-50%, 16px);
+  opacity: 0;
+  pointer-events: none;
+  z-index: 800;
+  background: var(--ink);
+  color: var(--gold);
+  border: 2.5px solid var(--gold);
+  box-shadow: var(--shadow-sm);
+  border-radius: var(--radius-pill);
+  padding: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  font-weight: 700;
+  transition: transform 220ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+.toast.is-open {
+  opacity: 1;
+  transform: translate(-50%, 0);
+}
+
+/* ==========================================================================
+   Hover Gating (Fine Pointers Only)
+   ========================================================================== */
+
+/* ==========================================================================
+   Sitewide Hand-Drawn MS-Paint Borders, Bubbles, Badges, Tabs & Controls
+   ========================================================================== */
+
+/* Warm hand-drawn paper tint + uneven ink border weight on main comic shells */
+.hero-copy-card,
+.year-comic-shell,
+.studio-stage-card,
+.studio-controls-card,
+.game-shell,
+.anatomy-shell,
+.oracle-shell,
+.herd-shell,
+.next-shell {
+  border-width: 3.5px 3.5px 4px 3px;
+  border-radius: var(--radius-md);
+}
+
+.hero-copy-card {
+  background: rgba(255, 253, 246, 0.97);
+}
+
+/* Hand-drawn speech bubbles in Gochi Hand */
+.comic-bubble,
+.year-scene-bubble,
+.anatomy-bubble,
+.next-gepe-bubble {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  border-radius: 20px 8px 24px 10px / 10px 22px 8px 20px;
+  border-width: 3.5px;
+  background: #fffdf6;
+}
+
+.comic-bubble {
+  font-size: clamp(1.15rem, 1.7vw, 1.45rem);
+}
+
+/* Hand-drawn eyebrows, act pills, comic stamps, and scroll cue */
+.hero-act-label,
+.section-kicker,
+.year-kicker,
+.anatomy-kicker,
+.oracle-kicker,
+.herd-kicker,
+.next-kicker,
+.comic-stamp {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  border-width: 3px;
+  border-radius: 16px 5px 18px 6px / 6px 18px 5px 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+}
+
+.scroll-cue-pill {
+  font-family: var(--font-marker);
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  border-width: 3.5px;
+  border-radius: 22px 7px 24px 9px / 9px 24px 7px 22px;
+  box-shadow: 5px 5px 0 var(--ink);
+}
+
+/* Hand-drawn PFP Maker tabs, shape toggle buttons, & accessory cards */
+.cat-tab,
+.shape-btn,
+.oracle-preset-btn,
+.anatomy-jump-btn,
+.game-hud-pill,
+.game-mute-btn {
+  font-family: var(--font-hand);
+  font-weight: 400;
+  font-size: 1.06rem;
+  border-width: 3px;
+  border-radius: 16px 5px 18px 6px / 6px 18px 5px 16px;
+}
+
+.cat-tab[aria-selected='true'],
+.shape-btn[aria-pressed='true'],
+.anatomy-jump-btn.is-active {
+  box-shadow: 3px 3px 0 var(--ink);
+  transform: rotate(-0.8deg);
+}
+
+.acc-card {
+  border-width: 3px;
+  border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px;
+  background: #fffdf6;
+}
+
+.acc-card-name {
+  font-family: var(--font-hand);
+  font-size: 1.02rem;
+}
+
+/* Hand-drawn Ask GEPE input, verdict box, and Copy-CA bar */
+.oracle-input,
+.oracle-verdict-box,
+.ca-box,
+.anatomy-spec-card,
+.year-stat,
+.next-chip {
+  border-width: 3px;
+  border-radius: 14px 5px 16px 6px / 6px 16px 5px 14px;
+}
+
+/* Hand-drawn Join the Herd social buttons */
+.herd-social-btn {
+  position: relative;
+  isolation: isolate;
+  font-family: var(--font-marker);
+  font-weight: 400;
+  letter-spacing: 0.03em;
+  border-width: 3.5px;
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+}
+
+.toast {
+  font-family: var(--font-marker);
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px;
+}
+
+/* ==========================================================================
+   Distinct Full-Bleed Comic-World Section Zones
+   ========================================================================== */
+
+.year-band,
+.studio-section,
+.game-section,
+.anatomy-section,
+.oracle-section,
+.herd-section {
+  max-width: 100%;
+  width: 100%;
+  margin: 0;
+  border-top: 4px solid var(--ink);
+  position: relative;
+}
+
+.year-band > *,
+.studio-section > *,
+.game-section > *,
+.anatomy-section > *,
+.oracle-section > *,
+.herd-section > * {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Zone 1: Origin Comic — Warm Sketchbook Paper + Comic Dot Grid */
+.year-band {
+  padding: 68px 24px 76px;
+  background-color: #fff9e8;
+  background-image: radial-gradient(rgba(18, 23, 18, 0.1) 1.4px, transparent 1.4px);
+  background-size: 20px 20px;
+}
+
+/* Zone 2: PFP Maker — Artist Sky-Blue Graph Paper Pad */
+.studio-section {
+  padding: 76px 24px 88px;
+  background-color: #dff1ff;
+  background-image:
+    linear-gradient(rgba(18, 23, 18, 0.065) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(18, 23, 18, 0.065) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* Zone 3: GEPE Run Arcade — Dark Midnight Arcade Cabinet Band */
+.game-section {
+  padding: 80px 24px 92px;
+  background-color: #161f18;
+  background-image:
+    radial-gradient(rgba(92, 224, 102, 0.16) 1.5px, transparent 1.5px),
+    linear-gradient(180deg, transparent 0%, rgba(62, 181, 74, 0.08) 18%, transparent 55%);
+  background-size: 22px 22px, 100% 100%;
+  color: #f6faf2;
+}
+
+.game-section .section-index {
+  background: var(--gold);
+  color: var(--ink);
+  border: 2.5px solid var(--ink);
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 14px 4px 16px 6px / 6px 16px 4px 14px;
+  box-shadow: 3px 3px 0 #000000;
+  margin-bottom: 10px;
+}
+
+.game-section .section-title {
+  color: #ffffff;
+  text-shadow: 3px 3px 0 #000000;
+}
+
+.game-section .section-desc,
+.game-section .section-subtitle {
+  color: #d7ebd8;
+}
+
+.game-section .section-desc strong {
+  color: var(--gold);
+}
+
+.game-section .arcade-shell {
+  box-shadow: 8px 8px 0 #000000;
+  border-color: var(--pepe-bright);
+  color: var(--ink);
+}
+
+/* Zone 4: Clickable Anatomy — Field-Guide Meadow Green Lined Notebook */
+.anatomy-section {
+  padding: 80px 24px 92px;
+  background-color: #dcf2d4;
+  background-image: repeating-linear-gradient(
+    180deg,
+    transparent 0px,
+    transparent 31px,
+    rgba(18, 23, 18, 0.065) 31px,
+    rgba(18, 23, 18, 0.065) 32px
+  );
+}
+
+/* Zone 5: Ask GEPE 8-Ball — Warm Sunset Gold Halftone */
+.oracle-section {
+  padding: 80px 24px 92px;
+  background-color: #fff1b8;
+  background-image: radial-gradient(rgba(232, 72, 56, 0.14) 1.6px, transparent 1.6px);
+  background-size: 18px 18px;
+}
+
+/* Zone 6: Join the Herd — Bright Sky-to-Meadow Banner Band */
+.herd-section {
+  padding: 72px 24px 80px;
+  background: linear-gradient(180deg, #cbe8ff 0%, #e7f7df 100%);
+}
+
+/* Zone 7: Degen Finale — Crisp Ink Top Border Separation */
+.next-band {
+  border-top: 4px solid var(--ink);
+}
+
+/* ==========================================================================
+   Hover Gating (Fine Pointers Only)
+   ========================================================================== */
+
+@media (hover: hover) and (pointer: fine) {
+  .brand-mark:hover {
+    transform: rotate(-4deg) scale(1.04);
+  }
+
+  .nav-links a:hover {
+    transform: translateY(-1px) rotate(-1deg);
+  }
+
+  .nav-links a:nth-child(even):hover {
+    transform: translateY(-1px) rotate(1.1deg);
+  }
+
+  .nav-links a:hover .nav-squiggle {
+    opacity: 1;
+    transform: scaleX(1) rotate(0deg);
+  }
+
+  .nav-cta:hover {
+    transform: translate(-1.5px, -2px) rotate(-0.8deg);
+  }
+
+  .nav-cta:hover .cta-fill-path {
+    fill: #47c954;
+  }
+
+  .nav-cta:hover .nav-cta-arrow {
+    transform: translateY(2px) rotate(-6deg);
+  }
+
+  .btn:hover {
+    transform: translate(-2px, -2px) rotate(-0.8deg);
+  }
+
+  .btn:hover::before {
+    box-shadow: 6px 6px 0 var(--ink);
+  }
+
+  .btn:active {
+    transform: translate(3px, 3px) rotate(0deg);
+  }
+
+  .btn:active::before {
+    box-shadow: 1px 1px 0 var(--ink);
+  }
+
+  .acc-card:hover {
+    transform: translateY(-2px) rotate(-0.6deg);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .cat-tab:hover:not([aria-selected='true']) {
+    background: var(--pepe-soft);
+  }
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+
+@media (max-width: 960px) {
+  .hero-sticky-stage {
+    height: auto;
+    min-height: 0;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    padding-bottom: 48px;
+  }
+
+  .hero-copy-container {
+    order: 1;
+    padding: 96px 18px 14px;
+  }
+
+  .hero-copy-card {
+    max-width: 100%;
+    padding: 20px 20px;
+  }
+
+  .layer-gepe {
+    order: 2;
+    position: relative;
+    inset: auto;
+    justify-content: center;
+    align-items: center;
+    padding: 18px 18px 28px;
+  }
+
+  .gepe-hero-wrap {
+    width: clamp(270px, 76vw, 420px);
+  }
+
+  .comic-bubble {
+    top: -12px;
+    right: 6%;
+  }
+
+  .hero-scroll-banner,
+  .hero-scroll-rail,
+  .stamp-1,
+  .stamp-2 {
+    display: none;
+  }
+
+  .year-comic-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .year-scene-panel {
+    min-height: 290px;
+    border-right: none;
+    border-bottom: var(--border-ink);
+  }
+
+  .year-copy-panel {
+    padding: 28px 24px;
+  }
+
+  .anatomy-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .anatomy-stage {
+    border-right: none;
+    border-bottom: var(--border-ink);
+    min-height: 340px;
+    padding: 60px 18px 24px;
+  }
+
+  .anatomy-inspector {
+    padding: 28px 22px;
+  }
+
+  .oracle-shell {
+    grid-template-columns: 1fr;
+  }
+
+  .oracle-stage {
+    border-left: none;
+    border-top: var(--border-ink);
+    min-height: 240px;
+  }
+
+  .oracle-left {
+    padding: 28px 22px;
+  }
+
+  .oracle-input-row {
+    flex-direction: column;
+  }
+
+  .herd-shell {
+    padding: 24px 20px;
+  }
+
+  .next-inner {
+    grid-template-columns: 1fr;
+  }
+
+  .next-gepe-col {
+    min-height: 280px;
+    border-left: none;
+    border-top: var(--border-ink);
+  }
+
+  .next-copy-col {
+    padding: 28px 24px;
+  }
+
+  .studio-grid,
+  .meme-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .studio-stage-card,
+  .meme-stage-card {
+    position: relative;
+    top: 0;
+    max-width: 500px;
+    margin: 0 auto;
+    width: 100%;
+  }
+}
+
+/* ==========================================================================
+   Responsive Hand-Drawn Navbar Breakpoints (Zero Clipping at Every Width)
+   ========================================================================== */
+
+.nav-menu-toggle {
+  position: relative;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 38px;
+  padding: 0;
+  flex-shrink: 0;
+  transform: rotate(-1.2deg);
+  transition: transform var(--dur-press) var(--ease-out);
+}
+
+.nav-menu-icon {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-menu-toggle:active {
+  transform: translate(2px, 2px) rotate(-1.2deg);
+}
+
+.mobile-nav-drawer {
+  max-width: 1250px;
+  margin: 10px auto 0;
+  padding: 12px 14px;
+  background: #fffdf6;
+  border: 3.5px solid var(--ink);
+  border-radius: 14px 6px 16px 8px / 8px 16px 6px 14px;
+  box-shadow: 5px 5px 0 var(--ink);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.mobile-nav-drawer a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 9px 12px;
+  background: #e8f6e0;
+  border: 2.5px solid var(--ink);
+  border-radius: 10px 4px 12px 5px / 5px 12px 4px 10px;
+  box-shadow: 2.5px 2.5px 0 var(--ink);
+  font-family: var(--font-hand);
+  font-size: 1.18rem;
+  color: var(--ink);
+  transition: transform var(--dur-press) var(--ease-out), background-color var(--dur-ui) ease;
+}
+
+.mobile-nav-drawer a:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0 var(--ink);
+}
+
+/* Hand-drawn X (Twitter) icon button in top nav */
+.nav-x-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 38px;
+  color: var(--ink);
+  flex-shrink: 0;
+  transform: rotate(-1.6deg);
+  transition: transform var(--dur-press) var(--ease-out), color var(--dur-ui) ease;
+}
+
+.nav-x-glyph {
+  position: relative;
+  z-index: 1;
+}
+
+.nav-x-btn:active {
+  transform: translate(2px, 2px) rotate(-1.6deg);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-x-btn:hover {
+    transform: translate(-1.5px, -2px) rotate(2deg);
+    color: #ffffff;
+  }
+
+  .nav-x-btn:hover .nav-x-fill {
+    fill: #121712;
+  }
+}
+
+/* Step 1: Drop decorative 2027 sticker first on medium laptops / split panes */
+@media (max-width: 1280px) {
+  .year-pill {
+    display: none;
+  }
+
+  .header-dock {
+    padding: 20px 20px 13px 18px;
+    gap: 10px;
+  }
+}
+
+/* Step 2: Tighten links & CTA on smaller laptops / tablets so all 5 links + X + CTA fit */
+@media (max-width: 960px) {
+  .brand-logo-img {
+    height: 38px;
+  }
+
+  .nav-links {
+    font-size: 1.02rem;
+    padding: 4px 8px;
+    gap: 2px;
+  }
+
+  .nav-links a {
+    padding: 3px 8px 5px;
+  }
+
+  .nav-x-btn {
+    width: 36px;
+    height: 34px;
+  }
+
+  .nav-cta {
+    font-size: 0.8rem;
+    padding: 7px 13px;
+  }
+}
+
+/* Step 3: Switch nav tray to hand-drawn hamburger drawer on narrow tablets & mobile */
+@media (max-width: 780px) {
+  .site-header {
+    padding: 0 12px;
+  }
+
+  .header-dock {
+    padding: 19px 16px 12px 14px;
+    gap: 8px;
+  }
+
+  .nav-links {
+    display: none;
+  }
+
+  .nav-menu-toggle {
+    display: inline-flex;
+  }
+
+  .header-actions {
+    gap: 8px;
+  }
+
+  .nav-cta {
+    font-size: 0.8rem;
+    padding: 7px 13px;
+  }
+}
+
+/* Step 4: Extra-compact for small phones (360px - 460px) */
+@media (max-width: 460px) {
+  .site-header {
+    padding: 0 8px;
+  }
+
+  .header-dock {
+    padding: 18px 12px 11px 11px;
+  }
+
+  .brand-logo-img {
+    height: 32px;
+  }
+
+  .nav-x-btn {
+    width: 34px;
+    height: 32px;
+  }
+
+  .nav-x-glyph {
+    width: 14px;
+    height: 14px;
+  }
+
+  .nav-cta {
+    font-size: 0.7rem;
+    padding: 6px 9px;
+    gap: 4px;
+  }
+
+  .nav-cta-arrow {
+    width: 12px;
+    height: 12px;
+  }
+
+  .nav-menu-toggle {
+    width: 36px;
+    height: 32px;
+  }
+}
+
+/* ==========================================================================
+   Design Polish Upgrades (#1 - #6)
+   ========================================================================== */
+
+/* #1. Seamless Filled Wavy Hand-Drawn SVG Section Dividers */
+.year-band,
+.studio-section,
+.game-section,
+.anatomy-section,
+.oracle-section,
+.herd-section,
+.next-band {
+  border-top: none !important;
+  position: relative;
+  overflow: visible !important;
+}
+
+.year-band { --divider-fill: #fff9e8; z-index: 30; }
+.studio-section { --divider-fill: #dff1ff; z-index: 31; }
+.game-section { --divider-fill: #161f18; z-index: 32; }
+.anatomy-section { --divider-fill: #dcf2d4; z-index: 33; }
+.oracle-section { --divider-fill: #fff1b8; z-index: 34; }
+.herd-section { --divider-fill: #cbe8ff; z-index: 35; }
+.next-band { --divider-fill: #5eb8ff; z-index: 36; }
+.site-footer { z-index: 37; }
+
+.section-ink-divider {
+  position: absolute;
+  top: -26px;
+  left: 0;
+  width: 100%;
+  max-width: none !important;
+  height: 28px;
+  margin: 0 !important;
+  pointer-events: none;
+  z-index: 12;
+  overflow: visible;
+}
+
+.section-ink-divider .divider-fill {
+  fill: var(--divider-fill, #fffdf6);
+}
+
+.section-ink-divider .divider-stroke {
+  filter: url(#paint-ink-wobble);
+}
+
+/* #2. Hand-Drawn MS-Paint Wobbly Outlines on All Major Section Cards & Boxes */
+.hero-copy-card,
+.year-comic-shell,
+.studio-stage-card,
+.studio-controls-card,
+.arcade-shell,
+.anatomy-shell,
+.oracle-shell,
+.herd-shell,
+.next-inner {
+  position: relative;
+  border-color: transparent !important;
+  border-radius: 18px 6px 20px 8px / 8px 20px 6px 18px !important;
+  box-shadow: 7px 7px 0 var(--ink) !important;
+}
+
+.hero-copy-card::after,
+.year-comic-shell::after,
+.studio-stage-card::after,
+.studio-controls-card::after,
+.arcade-shell::after,
+.anatomy-shell::after,
+.oracle-shell::after,
+.herd-shell::after,
+.next-inner::after {
+  content: '';
+  position: absolute;
+  inset: 1px;
+  border: 4px solid var(--ink);
+  border-radius: 16px 5px 18px 7px / 7px 18px 5px 16px;
+  pointer-events: none;
+  z-index: 30;
+  filter: url(#paint-btn-rough);
+}
+
+.game-section .arcade-shell {
+  box-shadow: 8px 8px 0 #000000 !important;
+}
+
+.game-section .arcade-shell::after {
+  border-color: var(--pepe-bright);
+}
+
+/* #2b. Hand-Drawn Highlighter Brush Swipes Behind Key Heading Words */
+.hl-swipe {
+  position: relative;
+  display: inline-block;
+  z-index: 1;
+  padding: 0 6px;
+}
+
+.hl-swipe::after {
+  content: '';
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  bottom: 2px;
+  height: 44%;
+  z-index: -1;
+  border-radius: 14px 4px 16px 5px / 5px 14px 4px 12px;
+  transform: rotate(-1.3deg);
+  filter: url(#paint-btn-rough);
+}
+
+.hl-swipe--gold::after {
+  background: rgba(255, 212, 59, 0.85);
+}
+
+.hl-swipe--pepe::after {
+  background: rgba(92, 224, 102, 0.72);
+}
+
+.hl-swipe--red::after {
+  background: rgba(232, 72, 56, 0.78);
+  height: 38%;
+  bottom: 4px;
+}
+
+/* #2c. Hand-Drawn Sketchbook Masking-Tape Strip on Hero Copy Card */
+.hero-copy-card::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 26px;
+  width: 78px;
+  height: 22px;
+  background: rgba(255, 232, 138, 0.88);
+  border: 2.5px solid var(--ink);
+  border-radius: 4px 8px 3px 6px / 6px 3px 8px 4px;
+  transform: rotate(-5.5deg);
+  box-shadow: 2px 2px 0 rgba(18, 23, 18, 0.45);
+  pointer-events: none;
+  z-index: 35;
+}
+
+/* #3. Scroll-Spy Active State in Top Nav (clean squiggle underline only — no inner box) */
+.nav-links a.is-active .nav-squiggle {
+  opacity: 1;
+  transform: scaleX(1) rotate(0deg);
+}
+
+/* #4. Boopable Hero GEPE + Living Ambient Sky */
+#gepe-hero-wrap {
+  pointer-events: auto;
+  cursor: pointer;
+  outline: none;
+}
+
+#gepe-hero-wrap:focus {
+  outline: none;
+}
+
+.hero-gepe-sprite {
+  position: relative;
+  width: 100%;
+  animation: gepe-idle-float 4.2s ease-in-out infinite;
+  transform-origin: center bottom;
+}
+
+#gepe-hero-wrap.is-booped .hero-gepe-sprite {
+  animation: gepe-boop-squish 380ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Pixel-aligned deadpan blinking green eyelid locked to Hero GEPE's eye */
+.hero-gepe-eyelid {
+  position: absolute;
+  left: 30.1%;
+  top: 37.0%;
+  width: 11.2%;
+  height: 8.8%;
+  z-index: 6;
+  background: #20b14a;
+  border-bottom: 3px solid #121712;
+  border-radius: 42% 42% 36% 36%;
+  transform-origin: top center;
+  transform: scaleY(0);
+  opacity: 0;
+  pointer-events: none;
+  animation: gepe-blink 5.8s ease-in-out infinite;
+}
+
+@keyframes gepe-idle-float {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-7px) rotate(0.9deg);
+  }
+}
+
+@keyframes gepe-boop-squish {
+  0% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+  30% {
+    transform: scale(1.09, 0.88) rotate(-3deg);
+  }
+  65% {
+    transform: scale(0.96, 1.05) rotate(2deg);
+  }
+  100% {
+    transform: scale(1, 1) rotate(0deg);
+  }
+}
+
+.boop-pop {
+  position: absolute;
+  top: 38%;
+  right: 12%;
+  z-index: 30;
+  padding: 4px 12px;
+  background: var(--gold);
+  color: var(--ink);
+  border: 3px solid var(--ink);
+  border-radius: 16px 5px 18px 6px / 6px 18px 5px 16px;
+  box-shadow: 3px 3px 0 var(--ink);
+  font-family: var(--font-marker);
+  font-size: 0.92rem;
+  pointer-events: none;
+  animation: boop-pop-rise 760ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.boop-hint {
+  position: absolute;
+  bottom: 13%;
+  right: 3%;
+  z-index: 28;
+  padding: 2px 8px;
+  background: rgba(255, 253, 246, 0.78);
+  color: var(--ink-muted);
+  border: 1.8px solid rgba(18, 23, 18, 0.65);
+  border-radius: 12px 4px 14px 5px / 5px 14px 4px 12px;
+  font-family: var(--font-hand);
+  font-size: 0.78rem;
+  letter-spacing: 0.01em;
+  opacity: 0.82;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  pointer-events: none;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.boop-hint.is-dismissed {
+  opacity: 0;
+  transform: translateY(-6px) rotate(-3deg) scale(0.92);
+}
+
+@keyframes boop-pop-rise {
+  0% {
+    opacity: 0;
+    transform: translate(0, 8px) scale(0.6) rotate(-8deg);
+  }
+  22% {
+    opacity: 1;
+    transform: translate(6px, -12px) scale(1.08) rotate(5deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(14px, -48px) scale(0.95) rotate(9deg);
+  }
+}
+
+.pepe-sun {
+  animation: sun-breathe 6.5s ease-in-out infinite;
+}
+
+@keyframes sun-breathe {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.045);
+  }
+}
+
+.cloud-a {
+  animation: cloud-ambient-a 11s ease-in-out infinite;
+}
+
+.cloud-b {
+  animation: cloud-ambient-b 14s ease-in-out infinite;
+}
+
+.cloud-c {
+  animation: cloud-ambient-c 12.5s ease-in-out infinite;
+}
+
+@keyframes cloud-ambient-a {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 16px; }
+}
+
+@keyframes cloud-ambient-b {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: -18px; }
+}
+
+@keyframes cloud-ambient-c {
+  0%, 100% { margin-left: 0; }
+  50% { margin-left: 14px; }
+}
+
+/* #5. PFP Maker Transparent Cutout Checkerboard, Post on X & Comic Confetti */
+.canvas-mask.is-transparent-bg {
+  background-color: #ffffff;
+  background-image:
+    linear-gradient(45deg, #dfe6dc 25%, transparent 25%),
+    linear-gradient(-45deg, #dfe6dc 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, #dfe6dc 75%),
+    linear-gradient(-45deg, transparent 75%, #dfe6dc 75%);
+  background-size: 24px 24px;
+  background-position: 0 0, 0 12px, 12px -12px, -12px 0;
+}
+
+.stage-actions .btn-share-x {
+  grid-column: 1 / -1;
+}
+
+.comic-confetti-bit {
+  position: fixed;
+  width: 11px;
+  height: 11px;
+  border: 2.5px solid var(--ink);
+  border-radius: 3px;
+  pointer-events: none;
+  z-index: 950;
+  will-change: transform, opacity;
+  animation: confetti-burst 780ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(0.7) rotate(0deg);
+  }
+  75% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--dx, 40px), var(--dy, -70px)) scale(1.05) rotate(var(--rot, 160deg));
+  }
+}
+
+/* #6. Floating Hand-Drawn "Back to Top" Mini-GEPE Button */
+.back-to-top {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 420;
+  width: 68px;
+  height: 68px;
+  padding: 5px 4px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 1px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(20px) rotate(4deg) scale(0.88);
+  transition: opacity 220ms ease, transform 240ms var(--ease-out);
+}
+
+.back-to-top.is-visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0) rotate(-3deg) scale(1);
+}
+
+.back-to-top-img {
+  position: relative;
+  z-index: 1;
+  width: 44px;
+  height: auto;
+  image-rendering: pixelated;
+  filter: drop-shadow(1.5px 1.5px 0 rgba(18, 23, 18, 0.9));
+}
+
+.back-to-top-label {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-marker);
+  font-size: 0.66rem;
+  line-height: 1;
+  color: var(--ink);
+  letter-spacing: 0.03em;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .back-to-top.is-visible:hover {
+    transform: translateY(-4px) rotate(4deg) scale(1.06);
+  }
+}
+
+.back-to-top.is-visible:active {
+  transform: translateY(2px) rotate(-2deg) scale(0.96);
+}
+
+@media (max-width: 640px) {
+  .back-to-top {
+    right: 14px;
+    bottom: 14px;
+    width: 58px;
+    height: 58px;
+  }
+
+  .back-to-top-img {
+    width: 36px;
+  }
+}
+
+/* ==========================================================================
+   Reduced Motion
+   ========================================================================== */
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .hero-scroll-track {
+    height: auto;
+  }
+
+  .hero-sticky-stage {
+    position: relative;
+    height: auto;
+    min-height: 640px;
+  }
+
+  .marquee-track,
+  .scroll-wheel-icon::after,
+  .hero-gepe-sprite,
+  .hero-gepe-eyelid,
+  .pepe-sun,
+  .cloud-a,
+  .cloud-b,
+  .cloud-c,
+  .next-gepe-sprite-wrap,
+  .next-gepe-bubble,
+  .next-gepe-eyelid {
+    animation: none;
+  }
+
+  .hero-enter,
+  .reveal-up {
+    opacity: 1;
+    transform: none;
+    animation: none;
+    transition: opacity 200ms ease;
+  }
+}
