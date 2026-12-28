@@ -590,28 +590,40 @@ a {
   z-index: 26;
 }
 
-.layer-hills-back svg,
+.layer-hills-back svg {
+  width: 100%;
+  height: clamp(200px, 24vw, 300px);
+  display: block;
+}
+
 .layer-hills-front svg {
   width: 100%;
-  height: auto;
+  height: clamp(135px, 16vw, 200px);
+  display: block;
 }
 
 /* Layer 5: HERO GEPE + Classic Comic Speech Bubble */
 .layer-gepe {
   position: absolute;
-  inset: 0;
-  z-index: 22;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  max-width: 1140px;
+  width: 100%;
+  margin: 0 auto;
+  z-index: 28;
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  padding-right: clamp(3.5rem, 8.5vw, 10.5vw);
+  padding-right: 16px;
   padding-top: 24px;
   pointer-events: none;
 }
 
 .gepe-hero-wrap {
   position: relative;
-  width: clamp(340px, 48vw, 640px);
+  width: clamp(340px, 44vw, 560px);
   will-change: transform;
   filter:
     drop-shadow(3px 0 0 #ffffff)
