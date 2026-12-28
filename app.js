@@ -638,7 +638,7 @@
   if (shareXBtn) {
     shareXBtn.addEventListener('click', () => {
       spawnComicBurst(shareXBtn);
-      const text = encodeURIComponent('feels goat man. 2027 is the year of the goat 🐐 #GEPE');
+      const text = encodeURIComponent('feels goat man. 2027 is the year of the goat 🐐 @gepeworldsol $GEPE');
       window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank', 'noopener,noreferrer');
       showToast('Opening X — attach your GEPE PFP!');
     });

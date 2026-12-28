@@ -129,9 +129,12 @@
 
   document.querySelectorAll('.herd-social-btn').forEach((btn) => {
     btn.addEventListener('click', (e) => {
-      e.preventDefault();
-      const name = btn.getAttribute('data-social') || 'Community';
-      showToast(`${name} link ready — swap in your live URL!`);
+      const href = btn.getAttribute('href') || '';
+      if (!href || href.startsWith('#')) {
+        e.preventDefault();
+        const name = btn.getAttribute('data-social') || 'Community';
+        showToast(`${name} link ready — swap in your live URL!`);
+      }
     });
   });
 })();
